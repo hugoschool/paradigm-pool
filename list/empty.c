@@ -9,5 +9,14 @@
 
 bool list_empty(const list_t *t)
 {
-    return false;
+    list_t *new = (list_t *)t;
+
+    if (t->_data != NULL)
+        return false;
+    while (new != NULL) {
+        if (new->_data != NULL)
+            return false;
+        new = t->_next;
+    }
+    return true;
 }
