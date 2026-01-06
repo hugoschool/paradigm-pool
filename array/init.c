@@ -14,7 +14,7 @@ static void array_init_methods(array_t *t)
     t->empty = &array_empty;
     t->size = &array_size;
     t->resize = &array_resize;
-    t->get =  &array_get;
+    t->get = &array_get;
     t->set = &array_set;
 }
 
