@@ -9,7 +9,6 @@
 #include <string.h>
 #include "list.h"
 
-#include <stdio.h>
 Test(list, push_back_simple) {
     list_t l;
 
