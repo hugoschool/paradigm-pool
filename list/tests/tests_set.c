@@ -35,3 +35,11 @@ Test(list, set_second) {
 
     cr_assert_str_eq(result, "Hello world");
 }
+
+Test(list, set_nonexistant) {
+    list_t l;
+
+    list_init(&l);
+
+    cr_assert_null(l.set(&l, 123, NULL));
+}
