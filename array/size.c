@@ -9,5 +9,5 @@
 
 size_t array_size(const array_t *t)
 {
-    return 0;
+    return t->_len;
 }

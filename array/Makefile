@@ -15,7 +15,8 @@ OBJ	:=	$(SRC:.c=.o)
 BINARY	:=	libarray.a
 
 TESTS_SRC	:=	tests/tests_init.c \
-				tests/tests_empty.c
+				tests/tests_empty.c \
+				tests/tests_size.c
 TESTS_OBJ	:=	$(TESTS_SRC:.c=.o)
 TESTS_BINARY	:=	unit_tests
 TESTS_LDFLAGS	:=	-L.
