@@ -40,9 +40,9 @@ fclean:	clean
 
 re:	fclean all
 
-$(TESTS_BINARY):	CFLAGS	+=	--coverage $(TESTS_LDFLAGS) $(TESTS_LDLIBS)
+$(TESTS_BINARY):	CFLAGS	+=	$(TESTS_LDFLAGS) $(TESTS_LDLIBS)
 $(TESTS_BINARY):	$(BINARY) $(TESTS_OBJ)
-	$(CC) -o $(TESTS_BINARY) $(TESTS_OBJ) --coverage $(TESTS_LDFLAGS) $(TESTS_LDLIBS)
+	$(CC) -o $(TESTS_BINARY) $(TESTS_OBJ) $(TESTS_LDFLAGS) $(TESTS_LDLIBS)
 
 .PHONY:	tests_run
 tests_run:	$(TESTS_BINARY)
