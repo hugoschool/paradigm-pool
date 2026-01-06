@@ -5,10 +5,10 @@
 ** z.c
 */
 
-#include <stdio.h>
+#include <unistd.h>
 
 int main(void)
 {
-    puts("z\n");
+    write(STDOUT_FILENO, "z\n", 2);
     return 0;
 }
