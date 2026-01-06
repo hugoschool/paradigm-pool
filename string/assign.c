@@ -12,7 +12,7 @@
 void string_assign(string_t *t, const char *s)
 {
     if (t->_string != NULL) {
-        free(t->_string);
+        free((char *)t->_string);
         t->_len = 0;
     }
     if (s != NULL) {
