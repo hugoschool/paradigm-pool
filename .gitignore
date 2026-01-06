@@ -1,3 +1,4 @@
 # Binaries
 *.a
 *.o
+unit_tests
