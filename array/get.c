@@ -9,5 +9,7 @@
 
 void *array_get(const array_t *t, size_t index)
 {
-    return NULL;
+    if (index >= t->_size)
+        return NULL;
+    return t->_array[index];
 }
