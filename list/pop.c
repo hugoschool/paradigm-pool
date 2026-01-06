@@ -28,6 +28,11 @@ void list_pop_back(list_t *t)
 
     if (node == NULL)
         return;
+    if (t->size(t) == 1) {
+        free(t->_head);
+        t->_head = NULL;
+        return;
+    }
     while (node->_next != NULL) {
         prev = node;
         node = node->_next;
