@@ -5,8 +5,12 @@
 ** clear.c
 */
 
+#include <stdlib.h>
 #include "string.h"
 
 void string_clear(string_t *t)
 {
+    if (t->_string != NULL)
+        free(t->_string);
+    t->_string = NULL;
 }
