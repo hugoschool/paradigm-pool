@@ -11,7 +11,6 @@
 void array_resize(array_t *t, size_t size)
 {
     const size_t new_size = t->_size + size;
-    void **new_array = NULL;
 
     if (new_size == 0) {
         t->_array = NULL;
@@ -19,12 +18,8 @@ void array_resize(array_t *t, size_t size)
         t->_amount = 0;
         return;
     }
-    new_array = calloc(new_size, sizeof(void *));
-    if (new_array == NULL)
+    t->_array = realloc(t->_array, new_size * sizeof(void *));
+    if (t->_array == NULL)
         abort();
-    for (size_t i = 0; i < t->_amount; i++)
-        new_array[i] = t->_array[i];
-    free(t->_array);
-    t->_array = new_array;
     t->_size = new_size;
 }
