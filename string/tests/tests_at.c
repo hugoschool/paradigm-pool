@@ -28,3 +28,11 @@ Test(string, at_inexistant_too_high) {
     string_init(&s, "Hello world!");
     cr_assert_eq(s.at(&s, 123), -1);
 }
+
+Test(string, at_after_clear) {
+    string_t s;
+
+    string_init(&s, "Hello world!");
+    s.clear(&s);
+    cr_assert_eq(s.at(&s, 0), -1);
+}
