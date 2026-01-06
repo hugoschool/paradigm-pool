@@ -18,6 +18,7 @@ Test(string, clear_simple) {
 
     s.clear(&s);
     cr_assert_null(s._string);
+    cr_assert_eq(s._len, 0);
 }
 
 Test(string, clear_null) {
@@ -28,4 +29,5 @@ Test(string, clear_null) {
 
     s.clear(&s);
     cr_assert_null(s._string);
+    cr_assert_eq(s._len, 0);
 }
