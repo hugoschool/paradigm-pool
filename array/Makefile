@@ -14,11 +14,11 @@ OBJ	:=	$(SRC:.c=.o)
 
 BINARY	:=	libarray.a
 
-TESTS_SRC	:=	tests/a.c
+TESTS_SRC	:=	tests/init.c
 TESTS_OBJ	:=	$(TESTS_SRC:.c=.o)
 TESTS_BINARY	:=	unit_tests
 TESTS_LDFLAGS	:=	-L.
-TESTS_LDLIBS	:=	-lcriterion -lstring
+TESTS_LDLIBS	:=	-lcriterion -larray
 
 all:	$(BINARY)
 
