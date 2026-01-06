@@ -5,6 +5,7 @@
 ** init.c
 */
 
+#include <stdlib.h>
 #include <string.h>
 #include "string.h"
 
@@ -22,11 +23,16 @@ static void string_init_methods(string_t *t)
 
 void string_init(string_t *t, const char *s)
 {
+    const char *str = NULL;
+
     if (s == NULL) {
         t->_string = NULL;
         t->_len = 0;
     } else {
-        t->_string = strdup(s);
+        str = strdup(s);
+        if (str == NULL)
+            abort();
+        t->_string = str;
         t->_len = strlen(s);
     }
     string_init_methods(t);
