@@ -9,5 +9,16 @@
 
 void *list_get(const list_t *t, size_t position)
 {
+    size_t index = 0;
+    list_t *new = (list_t *)t;
+
+    if (position == 0)
+        return t->_data;
+    while (new != NULL) {
+        if (index == position)
+            return new->_data;
+        index++;
+        new = new->_next;
+    }
     return NULL;
 }
