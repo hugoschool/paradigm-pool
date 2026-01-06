@@ -8,7 +8,7 @@
 #include <string.h>
 #include "string.h"
 
-bool string__empty(const string_t *t)
+bool string_empty(const string_t *t)
 {
     if (t->_string == NULL)
         return true;

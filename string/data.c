@@ -7,7 +7,7 @@
 
 #include "string.h"
 
-const char *string__data(const string_t *t)
+const char *string_data(const string_t *t)
 {
     return t->_string;
 }

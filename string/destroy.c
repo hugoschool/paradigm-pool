@@ -9,5 +9,4 @@
 
 void string_destroy(string_t *t)
 {
-
 }

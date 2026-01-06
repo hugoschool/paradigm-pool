@@ -15,12 +15,12 @@ void string_init(string_t *t, const char *s)
     else
         t->_string = strdup(s);
     t->_len = 0;
-    t->empty = &string__empty;
-    t->length = &string__length;
-    t->at = &string__at;
-    t->print = &string__print;
-    t->data = &string__data;
-    t->clear = &string__clear;
-    t->assign = &string__assign;
-    t->append = &string__append;
+    t->empty = &string_empty;
+    t->length = &string_length;
+    t->at = &string_at;
+    t->print = &string_print;
+    t->data = &string_data;
+    t->clear = &string_clear;
+    t->assign = &string_assign;
+    t->append = &string_append;
 }

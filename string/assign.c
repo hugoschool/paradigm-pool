@@ -7,7 +7,6 @@
 
 #include "string.h"
 
-void string__assign(string_t *t, const char *s)
+void string_assign(string_t *t, const char *s)
 {
-
 }

@@ -7,7 +7,7 @@
 
 #include "string.h"
 
-size_t string__length(const string_t *t)
+size_t string_length(const string_t *t)
 {
     return t->_len;
 }

@@ -7,7 +7,6 @@
 
 #include "string.h"
 
-void string__clear(string_t *t)
+void string_clear(string_t *t)
 {
-
 }

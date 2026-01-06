@@ -7,6 +7,6 @@
 
 #include "string.h"
 
-void string__print(const string_t *t)
+void string_print(const string_t *t)
 {
 }

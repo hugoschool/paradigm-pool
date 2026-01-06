@@ -26,13 +26,13 @@ typedef struct string_s {
 
 void string_init(string_t *t, const char *s);
 void string_destroy(string_t *t);
-bool string__empty(const string_t *t);
-size_t string__length(const string_t *t);
-char string__at(const string_t *t, size_t pos);
-void string__print(const string_t *t);
-const char *string__data(const string_t *t);
-void string__clear(string_t *t);
-void string__assign(string_t *t, const char *);
-void string__append(string_t *t, const char *);
+bool string_empty(const string_t *t);
+size_t string_length(const string_t *t);
+char string_at(const string_t *t, size_t pos);
+void string_print(const string_t *t);
+const char *string_data(const string_t *t);
+void string_clear(string_t *t);
+void string_assign(string_t *t, const char *);
+void string_append(string_t *t, const char *);
 
 #endif
