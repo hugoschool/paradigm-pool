@@ -38,3 +38,10 @@ Test(list, empty_initial_node) {
 
     cr_assert(l.empty(&l) == false);
 }
+
+Test(list, empty_with_nothing) {
+    list_t l;
+    list_init(&l);
+
+    cr_assert(l.empty(&l) == true);
+}
