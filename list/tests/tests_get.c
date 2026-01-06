@@ -28,12 +28,15 @@ Test(list, get_second) {
     list_t l;
     list_init(&l);
 
-    list_t new_l;
-    list_init(&new_l);
-
+    // empty node
     char *str = strdup("Hello world");
-    new_l._data = str;
-    l._next = &new_l;
+    l._head = node_init();
+
+    // only node
+    list_node_t *node = node_init();
+    node->_data = str;
+
+    l._head->_next = node;
 
     char *result = l.get(&l, 1);
 

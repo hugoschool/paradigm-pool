@@ -11,7 +11,8 @@ SRC	:=	apply.c \
 		pop.c \
 		push.c \
 		set.c \
-		size.c
+		size.c \
+		node_init.c
 OBJ	:=	$(SRC:.c=.o)
 
 BINARY	:=	liblist.a
@@ -20,7 +21,8 @@ TESTS_SRC	:=	tests/tests_init.c \
 				tests/tests_empty.c \
 				tests/tests_size.c \
 				tests/tests_get.c \
-				tests/tests_set.c
+				tests/tests_set.c \
+# 				tests/tests_push.c
 TESTS_OBJ	:=	$(TESTS_SRC:.c=.o)
 TESTS_BINARY	:=	unit_tests
 TESTS_LDFLAGS	:=	-L.

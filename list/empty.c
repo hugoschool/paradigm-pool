@@ -9,12 +9,12 @@
 
 bool list_empty(const list_t *t)
 {
-    list_t *new = (list_t *)t;
+    list_node_t *new = t->_head;
 
-    if (t->_data != NULL)
+    if (t->_head != NULL)
         return false;
     while (new != NULL) {
-        if (new->_data != NULL)
+        if (new->_next != NULL)
             return false;
         new = new->_next;
     }

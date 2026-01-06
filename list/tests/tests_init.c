@@ -13,6 +13,5 @@ Test(list, init_simple) {
 
     list_init(&l);
 
-    cr_assert_null(l._data);
-    cr_assert_null(l._next);
+    cr_assert_null(l._head);
 }

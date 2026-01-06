@@ -10,11 +10,14 @@
 bool list_set(list_t *t, size_t position, void *value)
 {
     size_t index = 0;
-    list_t *new = (list_t *)t;
+    list_node_t *new = t->_head;
 
     if (position == 0) {
-        t->_data = value;
-        return true;
+        if (new != NULL) {
+            new->_data = value;
+            return true;
+        } else
+            return false;
     }
     while (new != NULL) {
         if (index == position) {

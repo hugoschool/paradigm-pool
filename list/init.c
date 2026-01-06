@@ -23,7 +23,6 @@ static void list_init_methods(list_t *t)
 
 void list_init(list_t *t)
 {
-    t->_data = NULL;
-    t->_next = NULL;
+    t->_head = NULL;
     list_init_methods(t);
 }

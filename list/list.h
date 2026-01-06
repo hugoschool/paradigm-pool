@@ -10,9 +10,15 @@
     #include <stdbool.h>
     #include <stddef.h>
 
-typedef struct list_s {
+typedef struct list_node_s {
     void *_data;
-    struct list_s *_next;
+    struct list_node_s *_next;
+} list_node_t;
+
+list_node_t *node_init(void);
+
+typedef struct list_s {
+    list_node_t *_head;
 
     bool (*empty)(const struct list_s *t);
     size_t (*size)(const struct list_s *t);

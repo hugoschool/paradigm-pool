@@ -14,25 +14,29 @@ Test(list, set_first) {
 
     char *str = strdup("Hello world");
 
+    cr_assert(l.set(&l, 0, str) == false);
+
+    l._head = node_init();
+
     cr_assert(l.set(&l, 0, str) == true);
-    cr_assert_str_eq(l._data, "Hello world");
+    cr_assert_str_eq(l.get(&l, 0), "Hello world");
 }
 
 Test(list, set_second) {
     list_t l;
     list_init(&l);
 
-    list_t new_l;
-    list_init(&new_l);
+    // first empty node
+    l._head = node_init();
 
-    l._next = &new_l;
+    // second node with data
+    list_node_t *node = node_init();
+    l._head->_next = node;
 
     char *str = strdup("Hello world");
-
     cr_assert(l.set(&l, 1, str) == true);
 
     char *result = l.get(&l, 1);
-
     cr_assert_str_eq(result, "Hello world");
 }
 

@@ -10,7 +10,7 @@
 size_t list_size(const list_t *t)
 {
     size_t size = 0;
-    list_t *new = (list_t *)t;
+    list_node_t *new = t->_head;
 
     while (new != NULL) {
         size++;
