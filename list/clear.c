@@ -9,4 +9,7 @@
 
 void list_clear(list_t *t)
 {
+    while (t->_head != NULL) {
+        t->pop_front(t);
+    }
 }

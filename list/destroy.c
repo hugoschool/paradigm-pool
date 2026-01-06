@@ -9,4 +9,5 @@
 
 void list_destroy(list_t *t)
 {
+    t->clear(t);
 }
