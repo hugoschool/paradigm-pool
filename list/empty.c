@@ -16,7 +16,7 @@ bool list_empty(const list_t *t)
     while (new != NULL) {
         if (new->_data != NULL)
             return false;
-        new = t->_next;
+        new = new->_next;
     }
     return true;
 }
