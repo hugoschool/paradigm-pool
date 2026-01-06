@@ -5,11 +5,15 @@
 ** init.c
 */
 
+#include <string.h>
 #include "string.h"
 
 void string_init(string_t *t, const char *s)
 {
-    t->_string = s;
+    if (s == NULL)
+        t->_string = NULL;
+    else
+        t->_string = strdup(s);
     t->_len = 0;
     t->empty = &string__empty;
     t->length = &string__length;

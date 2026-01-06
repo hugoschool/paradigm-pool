@@ -1,4 +1,7 @@
 # Binaries
 *.a
 *.o
+*.out
+*.gcda
+*.gcno
 unit_tests
