@@ -1,6 +1,6 @@
 CC	?=	clang
 CFLAGS	:=	-std=gnu17 -Wall -Wextra
-CPPFLAGS	:=	-I./
+CPPFLAGS	:=	-iquote .
 
 SRC	:=	append.c \
 		assign.c \
@@ -17,11 +17,12 @@ OBJ	:=	$(SRC:.c=.o)
 
 BINARY	:=	libstring.a
 
-TESTS_SRC	:=	tests/init.c
+TESTS_SRC	:=	tests/tests_init.c \
+				tests/tests_empty.c
 TESTS_OBJ	:=	$(TESTS_SRC:.c=.o)
 TESTS_BINARY	:=	unit_tests
 TESTS_LDFLAGS	:=	-L.
-TESTS_LDLIBS	:=	-lstring -lcriterion
+TESTS_LDLIBS	:=	-lcriterion -lstring
 
 all:	$(BINARY)
 
@@ -38,7 +39,7 @@ fclean:	clean
 
 re:	fclean all
 
-$(TESTS_BINARY):	CFLAGS	+= -iquote .
+$(TESTS_BINARY):	CFLAGS	+=	$(TESTS_LDFLAGS) $(TESTS_LDLIBS)
 $(TESTS_BINARY):	$(BINARY) $(TESTS_OBJ)
 	$(CC) -o $(TESTS_BINARY) $(TESTS_OBJ) $(TESTS_LDFLAGS) $(TESTS_LDLIBS)
 
