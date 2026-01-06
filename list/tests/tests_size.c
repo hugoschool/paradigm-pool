@@ -14,6 +14,11 @@ Test(list, size_initial_data_null) {
 
     cr_assert(l.size(&l) == 0);
 
+    char *first_str = strdup("nice data");
+    l._data = first_str;
+
+    cr_assert(l.size(&l) == 1);
+
     list_t new_l;
     list_init(&new_l);
 
@@ -22,5 +27,5 @@ Test(list, size_initial_data_null) {
 
     l._next = &new_l;
 
-    cr_assert(l.size(&l) == 1);
+    cr_assert(l.size(&l) == 2);
 }
