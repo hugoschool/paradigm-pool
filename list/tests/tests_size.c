@@ -12,7 +12,7 @@ Test(list, size_initial_data_null) {
     list_t l;
     list_init(&l);
 
-    cr_assert(l.size(&l) == 0);
+    cr_assert(l.size(&l) == 1);
 
     char *first_str = strdup("nice data");
     l._data = first_str;

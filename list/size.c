@@ -13,8 +13,7 @@ size_t list_size(const list_t *t)
     list_t *new = (list_t *)t;
 
     while (new != NULL) {
-        if (new->_data != NULL)
-            size++;
+        size++;
         new = new->_next;
     }
     return size;
