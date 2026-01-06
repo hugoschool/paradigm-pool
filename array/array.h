@@ -13,7 +13,7 @@
 typedef struct array_s {
     void **_array;
     size_t _amount;
-    size_t _len;
+    size_t _size;
 
     bool (*empty)(const struct array_s *t);
     size_t (*size)(const struct array_s *t);

@@ -9,7 +9,7 @@
 
 bool array_empty(const array_t *t)
 {
-    if (t->_amount == 0 || t->_len == 0)
+    if (t->_amount == 0 || t->_size == 0)
         return true;
     return false;
 }

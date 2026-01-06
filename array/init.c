@@ -22,6 +22,6 @@ void array_init(array_t *t, size_t size)
 {
     t->_array = calloc(size, sizeof(void *));
     t->_amount = 0;
-    t->_len = size;
+    t->_size = size;
     array_init_methods(t);
 }
