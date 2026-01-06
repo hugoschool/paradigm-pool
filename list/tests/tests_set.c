@@ -45,5 +45,5 @@ Test(list, set_nonexistant) {
 
     list_init(&l);
 
-    cr_assert_null(l.set(&l, 123, NULL));
+    cr_assert(l.set(&l, 123, NULL) == false);
 }
