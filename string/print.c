@@ -5,8 +5,10 @@
 ** print.c
 */
 
+#include <stdio.h>
 #include "string.h"
 
 void string_print(const string_t *t)
 {
+    printf("%s", t->_string);
 }
