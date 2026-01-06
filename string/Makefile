@@ -11,7 +11,6 @@ SRC	:=	append.c \
 		empty.c \
 		init.c \
 		length.c \
-		main.c \
 		print.c
 OBJ	:=	$(SRC:.c=.o)
 
