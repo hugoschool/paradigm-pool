@@ -21,7 +21,8 @@ TESTS_SRC	:=	tests/tests_init.c \
 				tests/tests_empty.c \
 				tests/tests_length.c \
 				tests/tests_at.c \
-				tests/tests_print.c
+				tests/tests_print.c \
+				tests/tests_data.c
 TESTS_OBJ	:=	$(TESTS_SRC:.c=.o)
 TESTS_BINARY	:=	unit_tests
 TESTS_LDFLAGS	:=	-L.
