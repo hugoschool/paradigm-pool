@@ -8,6 +8,8 @@
 #include <stdio.h>
 #include "object.h"
 #include "point.h"
+#include "new.h"
+#include "vertex.h"
 
 typedef struct
 {
@@ -27,6 +29,8 @@ static void Vertex_dtor(VertexClass *this)
     (void) this;
 }
 
+// Create additional functions here
+
 static const char *Vertex_str(VertexClass *this)
 {
     const char *format = "<%s (%d, %d, %d)>";
@@ -37,7 +41,37 @@ static const char *Vertex_str(VertexClass *this)
     return str;
 }
 
-// Create additional functions here
+static const Object *Vertex_add(VertexClass *v1, VertexClass *v2)
+{
+    Object *obj;
+    VertexClass *copy = new(Vertex);
+
+    if (v1 == NULL || v2 == NULL)
+        return NULL;
+    copy->x = v1->x + v2->x;
+    copy->y = v1->y + v2->y;
+    copy->z = v1->z + v2->z;
+    printf("%i, %i, %i\n", copy->x, copy->y, copy->z);
+    obj = new(Vertex, copy->x, copy->y, copy->z);
+    free(copy);
+    return obj;
+}
+
+static const Object *Vertex_sub(VertexClass *v1, VertexClass *v2)
+{
+    Object *obj;
+    VertexClass *copy = new(Vertex);
+
+    if (v1 == NULL || v2 == NULL)
+        return NULL;
+    copy->x = v1->x - v2->x;
+    copy->y = v1->y - v2->y;
+    copy->z = v1->z - v2->z;
+    printf("%i, %i, %i\n", copy->x, copy->y, copy->z);
+    obj = new(Vertex, copy->x, copy->y, copy->z);
+    free(copy);
+    return obj;
+}
 
 static const VertexClass _description = {
     {   /* Class struct */
@@ -46,8 +80,8 @@ static const VertexClass _description = {
         .__ctor__ = (ctor_t)&Vertex_ctor,
         .__dtor__ = (dtor_t)&Vertex_dtor,
         .__str__ = (to_string_t)&Vertex_str,    /* Implement this method for exercice 02 */
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Vertex_add,    /* Implement this method for exercice 03 */
+        .__sub__ = (binary_operator_t)&Vertex_sub,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
