@@ -5,8 +5,11 @@
 ** Exercice 02
 */
 
+#include "raise.h"
 #include <stdio.h>
 #include "point.h"
+#include "object.h"
+#include <stdarg.h>
 
 typedef struct
 {
@@ -16,12 +19,25 @@ typedef struct
 
 static void Point_ctor(PointClass *this, va_list *args)
 {
-    /* Fill this function for exercice 02 */
+    this->x = va_arg(*args, int);
+    this->y = va_arg(*args, int);
+
+    printf("Point()\n");
 }
 
 static void Point_dtor(PointClass *this)
 {
-    /* Fill this function for exercice 02 */
+    printf("~Point()\n");
+}
+
+static const char *Point_str(PointClass *this)
+{
+    const char *format = "<%s (%d, %d)>";
+    size_t size = snprintf(NULL, 0, format, this->base.__name__, this->x, this->y) + 1;
+    char *str = malloc(sizeof(char) * size);
+
+    snprintf(str, size, format, this->base.__name__, this->x, this->y);
+    return str;
 }
 
 // Create additional functions here
@@ -32,7 +48,7 @@ static const PointClass _description = {
         .__name__ = "Point",
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
-        .__str__ = NULL,    /* Implement this method for exercice 02 */
+        .__str__ = (to_string_t)&Point_str,    /* Implement this method for exercice 02 */
         .__add__ = NULL,    /* Implement this method for exercice 03 */
         .__sub__ = NULL,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
