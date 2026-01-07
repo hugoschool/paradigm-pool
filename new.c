@@ -26,17 +26,14 @@ Object *new(const Class *class, ...)
 
 Object *va_new(const Class *class, va_list *ap)
 {
-    Object *obj = NULL;
+    Object *obj = malloc(class->__size__);
 
-    if (class->__ctor__ != NULL) {
-        obj = malloc(class->__size__);
-        memcpy(obj, class, class->__size__);
-        if (obj == NULL)
-            raise("Out of memory");
+    memcpy(obj, class, class->__size__);
+    if (obj == NULL)
+        raise("Out of memory");
+    if (class->__ctor__ != NULL)
         class->__ctor__(obj, ap);
-        return obj;
-    }
-    return NULL;
+    return obj;
 }
 
 void delete(Object *ptr)
