@@ -20,13 +20,10 @@ static void Vertex_ctor(VertexClass *this, va_list *args)
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
     this->z = va_arg(*args, int);
-
-    printf("Vertex()\n");
 }
 
 static void Vertex_dtor(VertexClass *this)
 {
-    printf("~Vertex()\n");
 }
 
 static const char *Vertex_str(VertexClass *this)

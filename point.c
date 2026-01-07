@@ -21,13 +21,11 @@ static void Point_ctor(PointClass *this, va_list *args)
 {
     this->x = va_arg(*args, int);
     this->y = va_arg(*args, int);
-
-    printf("Point()\n");
 }
 
 static void Point_dtor(PointClass *this)
 {
-    printf("~Point()\n");
+
 }
 
 static const char *Point_str(PointClass *this)
