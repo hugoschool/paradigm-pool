@@ -5,7 +5,6 @@
 ** Exercice 05
 */
 
-#include <cstdarg>
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdarg.h>
