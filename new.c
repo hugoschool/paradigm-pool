@@ -30,7 +30,7 @@ Object *va_new(const Class *class, va_list *ap)
         memcpy(obj, class, sizeof(*class));
         if (obj == NULL)
             raise("Out of memory");
-        class->__ctor__(&obj, ap);
+        class->__ctor__(obj, ap);
         return obj;
     }
     return NULL;
