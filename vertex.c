@@ -37,6 +37,8 @@ static const char *Vertex_str(VertexClass *this)
     size_t size = snprintf(NULL, 0, format, this->base.__name__, this->x, this->y, this->z) + 1;
     char *str = malloc(sizeof(char) * size);
 
+    if (str == NULL)
+        raise("Out of memory");
     snprintf(str, size, format, this->base.__name__, this->x, this->y, this->z);
     return str;
 }

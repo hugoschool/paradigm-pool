@@ -28,9 +28,9 @@ Object *va_new(const Class *class, va_list *ap)
 {
     Object *obj = malloc(class->__size__);
 
-    memcpy(obj, class, class->__size__);
     if (obj == NULL)
         raise("Out of memory");
+    memcpy(obj, class, class->__size__);
     if (class->__ctor__ != NULL)
         class->__ctor__(obj, ap);
     return obj;

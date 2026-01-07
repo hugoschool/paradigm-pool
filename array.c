@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdarg.h>
+#include <string.h>
 #include "object.h"
 #include "raise.h"
 #include "array.h"
@@ -104,10 +105,15 @@ static void     Array_ctor(ArrayClass *this, va_list *args)
     this->_type = va_arg(*args, Class *);
     this->_tab = malloc(sizeof(Object *) * this->_size);
 
+    if (this->_tab == NULL)
+        raise("Out of memory");
+
     Class *temp = va_new(this->_type, args);
 
     for (size_t i = 0; i < this->_size; i++) {
         this->_tab[i] = malloc(temp->__size__);
+        if (this->_tab[i] == NULL)
+            raise("Out of memory");
         memcpy(this->_tab[i], temp, temp->__size__);
     }
 

@@ -34,6 +34,8 @@ static const char *Char_str(CharClass *this)
     size_t size = snprintf(NULL, 0, format, this->base.__name__, this->x) + 1;
     char *str = malloc(sizeof(char) * size);
 
+    if (str == NULL)
+        raise("Out of memory");
     snprintf(str, size, format, this->base.__name__, this->x);
     return str;
 }
