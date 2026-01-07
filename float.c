@@ -20,7 +20,7 @@ typedef struct
 
 static void Float_ctor(FloatClass *this, va_list *args)
 {
-    this->x = va_arg(*args, double);
+    this->x = (float) va_arg(*args, double);
 }
 
 static void Float_dtor(FloatClass *this)
@@ -42,7 +42,6 @@ static Object *Float_add(FloatClass *this, FloatClass *other)
 {
     FloatClass *obj = new(Float);
 
-    printf("here\n");
     obj->x = this->x + other->x;
     return obj;
 }
