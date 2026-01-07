@@ -5,13 +5,23 @@
 ** new.c
 */
 
+#include "new.h"
 #include "raise.h"
 #include "object.h"
 #include <stddef.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 
-Object  *new(const Class *class, ...)
+Object *new(const Class *class, ...)
+{
+    va_list ap;
+
+    va_start(ap, class);
+    return va_new(class, &ap);
+}
+
+Object *va_new(const Class *class, va_list *ap)
 {
     Object *obj = NULL;
 
@@ -20,7 +30,7 @@ Object  *new(const Class *class, ...)
         memcpy(obj, class, sizeof(*class));
         if (obj == NULL)
             raise("Out of memory");
-        class->__ctor__(&obj, NULL);
+        class->__ctor__(&obj, ap);
         return obj;
     }
     return NULL;
