@@ -5,10 +5,11 @@
 ** new.c
 */
 
+#include "raise.h"
 #include "object.h"
-#include <signal.h>
 #include <stddef.h>
 #include <stdlib.h>
+#include <string.h>
 
 Object  *new(const Class *class, ...)
 {
@@ -16,6 +17,7 @@ Object  *new(const Class *class, ...)
 
     if (class->__ctor__ != NULL) {
         obj = malloc(sizeof(*class));
+        memcpy(obj, class, sizeof(*class));
         if (obj == NULL)
             raise("Out of memory");
         class->__ctor__(&obj, NULL);
