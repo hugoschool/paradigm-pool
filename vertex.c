@@ -53,7 +53,6 @@ static const Object *Vertex_add(VertexClass *v1, VertexClass *v2)
     copy->x = v1->x + v2->x;
     copy->y = v1->y + v2->y;
     copy->z = v1->z + v2->z;
-    printf("%i, %i, %i\n", copy->x, copy->y, copy->z);
     obj = new(Vertex, copy->x, copy->y, copy->z);
     free(copy);
     return obj;
@@ -69,7 +68,6 @@ static const Object *Vertex_sub(VertexClass *v1, VertexClass *v2)
     copy->x = v1->x - v2->x;
     copy->y = v1->y - v2->y;
     copy->z = v1->z - v2->z;
-    printf("%i, %i, %i\n", copy->x, copy->y, copy->z);
     obj = new(Vertex, copy->x, copy->y, copy->z);
     free(copy);
     return obj;
