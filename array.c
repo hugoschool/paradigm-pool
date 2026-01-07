@@ -8,6 +8,7 @@
 #include <stddef.h>
 #include <stdlib.h>
 #include <stdarg.h>
+#include "object.h"
 #include "raise.h"
 #include "array.h"
 #include "new.h"
@@ -103,9 +104,14 @@ static void     Array_ctor(ArrayClass *this, va_list *args)
     this->_type = va_arg(*args, Class *);
     this->_tab = malloc(sizeof(Object *) * this->_size);
 
+    Class *temp = va_new(this->_type, args);
+
     for (size_t i = 0; i < this->_size; i++) {
-        this->_tab[i] = va_new(this->_type, args);
+        this->_tab[i] = malloc(temp->__size__);
+        memcpy(this->_tab[i], temp, temp->__size__);
     }
+
+    delete(temp);
 }
 
 static void     Array_dtor(ArrayClass *this)
