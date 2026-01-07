@@ -5,6 +5,8 @@
 ** Exercice 05
 */
 
+#include <cstdarg>
+#include <stddef.h>
 #include <stdlib.h>
 #include <stdarg.h>
 #include "raise.h"
@@ -60,7 +62,14 @@ static Object   *ArrayIterator_getval(ArrayIteratorClass *this)
 
 static void     ArrayIterator_setval(ArrayIteratorClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list args;
+
+    if (this->_idx >= this->_array->_size)
+        raise("Out of range");
+    va_start(args, this);
+    delete(this->_array->_tab[this->_idx]);
+    this->_array->_tab[this->_idx] = va_new(this->_array->_type, &args);
+    va_end(args);
 }
 
 static const ArrayIteratorClass   _iteratorDescription = {
@@ -91,7 +100,13 @@ static const Class    *ArrayIterator = (const Class *)&_iteratorDescription;
 
 static void     Array_ctor(ArrayClass *this, va_list *args)
 {
-    /* Fill this function for exercice 05 */
+    this->_size = va_arg(*args, size_t);
+    this->_type = va_arg(*args, Class *);
+    this->_tab = malloc(sizeof(Object *) * this->_size);
+
+    for (size_t i = 0; i < this->_size; i++) {
+        this->_tab[i] = va_new(this->_type, args);
+    }
 }
 
 static void     Array_dtor(ArrayClass *this)
@@ -118,12 +133,31 @@ static Iterator *Array_end(ArrayClass *this)
 
 static Object   *Array_getitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list args;
+    size_t index = 0;
+
+    va_start(args, this);
+    index = va_arg(args, size_t);
+    va_end(args);
+    if (index >= this->_size)
+        raise("Out of range");
+    return this->_tab[index];
 }
 
 static void     Array_setitem(ArrayClass *this, ...)
 {
-    /* Fill this function for exercice 05 */
+    va_list args;
+    size_t index = 0;
+
+    va_start(args, this);
+    index = va_arg(args, size_t);
+    if (index >= this->_size) {
+        va_end(args);
+        raise("Out of range");
+    }
+    delete(this->_tab[index]);
+    this->_tab[index] = va_new(this->_type, &args);
+    va_end(args);
 }
 
 static const ArrayClass   _description = {
