@@ -5,6 +5,7 @@
 ** Exercice 02
 */
 
+#include "new.h"
 #include "raise.h"
 #include <stdio.h>
 #include "point.h"
@@ -38,6 +39,28 @@ static const char *Point_str(PointClass *this)
     return str;
 }
 
+static Object *Point_add(PointClass *p1, PointClass *p2)
+{
+    PointClass *cpy = new(Point);
+
+    if (cpy == NULL)
+        return NULL;
+    cpy->x = p1->x + p2->x;
+    cpy->y = p1->y + p2->y;
+    return cpy;
+}
+
+static Object *Point_sub(PointClass *p1, PointClass *p2)
+{
+    PointClass *cpy = new(Point);
+
+    if (cpy == NULL)
+        return NULL;
+    cpy->x = p1->x - p2->x;
+    cpy->y = p1->y - p2->y;
+    return cpy;
+}
+
 // Create additional functions here
 
 static const PointClass _description = {
@@ -47,8 +70,8 @@ static const PointClass _description = {
         .__ctor__ = (ctor_t)&Point_ctor,
         .__dtor__ = (dtor_t)&Point_dtor,
         .__str__ = (to_string_t)&Point_str,    /* Implement this method for exercice 02 */
-        .__add__ = NULL,    /* Implement this method for exercice 03 */
-        .__sub__ = NULL,    /* Implement this method for exercice 03 */
+        .__add__ = (binary_operator_t)&Point_add,    /* Implement this method for exercice 03 */
+        .__sub__ = (binary_operator_t)&Point_sub,    /* Implement this method for exercice 03 */
         .__mul__ = NULL,
         .__div__ = NULL,
         .__eq__ = NULL,
