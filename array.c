@@ -87,7 +87,7 @@ static const ArrayIteratorClass   _iteratorDescription = {
     ._idx = 0
 };
 
-static const Class    *ArrayIterator = (const Class *)&ArrayIteratorDescr;
+static const Class    *ArrayIterator = (const Class *)&_iteratorDescription;
 
 static void     Array_ctor(ArrayClass *this, va_list *args)
 {
