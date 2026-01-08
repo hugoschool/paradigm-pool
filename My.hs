@@ -56,3 +56,9 @@ myLength :: [a] -> Int
 myLength [] = 0
 myLength a = myLengthInner a 0
 
+myNthInner :: [a] -> Int -> Int -> a
+myNthInner [] n i = error "Index too big"
+myNthInner (x:y) n i = if n == i then x else myNthInner y n (i + 1)
+
+myNth :: [a] -> Int -> a
+myNth x n = if myIsNeg n then error "Negative index" else myNthInner x n 0
