@@ -9,7 +9,12 @@
 
 char string_at(const string_t *t, size_t pos)
 {
+    char c = 0;
+
     if (t->_len == 0 || pos > t->_len)
         return -1;
-    return t->_string[pos];
+    c = t->_string[pos];
+    if (c == 0)
+        return -1;
+    return c;
 }
