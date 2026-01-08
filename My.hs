@@ -105,3 +105,7 @@ myUnzip ((a, b):xs) = (a : myFst(myUnzip xs), b : mySnd(myUnzip xs))
 myMap :: (a -> b) -> [a] -> [b]
 myMap _ [] = []
 myMap f (x:xs) = f x : (myMap f xs)
+
+myFilter :: (a -> Bool) -> [a] -> [a]
+myFilter _ [] = []
+myFilter f (x:xs) = if f x then x : myFilter f xs else myFilter f xs
