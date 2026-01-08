@@ -63,7 +63,13 @@ myNthInner (x:y) n i = if n == i then x else myNthInner y n (i + 1)
 myNth :: [a] -> Int -> a
 myNth x n = if myIsNeg n then error "Negative index" else myNthInner x n 0
 
--- myTake :: Int -> [a] -> [a]
+myTakeInner :: Int -> [a] -> [a] -> [a]
+myTakeInner 0 _ y = y
+myTakeInner _ [] _ = []
+myTakeInner n (x:xs) y = x : myTakeInner (n - 1) xs y
+
+myTake :: Int -> [a] -> [a]
+myTake n x = myTakeInner n x []
 
 myDrop :: Int -> [a] -> [a]
 myDrop 0 y = y
