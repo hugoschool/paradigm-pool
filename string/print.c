@@ -10,5 +10,6 @@
 
 void string_print(const string_t *t)
 {
-    printf("%s", t->_string);
+    if (t->_string != NULL)
+        printf("%s", t->_string);
 }
