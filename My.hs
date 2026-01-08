@@ -38,3 +38,11 @@ mySnd (x, y) = y
 
 mySwap :: (a , b) -> (b , a)
 mySwap (x, y) = (y, x)
+
+myHead :: [a] -> a
+myHead (x:_) = x
+myHead [] = error "Empty list"
+
+myTail :: [a] -> [a]
+myTail (x:y) = y
+myTail [] = error "Empty list"
