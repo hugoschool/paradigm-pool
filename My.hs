@@ -5,6 +5,10 @@
 -- My.hs
 -}
 
+{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+{-# HLINT ignore "Use min" #-}
+{-# HLINT ignore "Use max" #-}
+
 mySucc :: Int -> Int
 mySucc a = a + 1
 
@@ -13,3 +17,9 @@ myIsNeg x = x < 0
 
 myAbs :: Int -> Int
 myAbs x = if myIsNeg x then x * (-1) else x
+
+myMin :: Int -> Int -> Int
+myMin x y = if x <= y then x else y
+
+myMax :: Int -> Int -> Int
+myMax x y = if x <= y then y else x
