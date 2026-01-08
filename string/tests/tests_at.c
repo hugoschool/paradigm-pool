@@ -36,3 +36,10 @@ Test(string, at_after_clear) {
     s.clear(&s);
     cr_assert_eq(s.at(&s, 0), -1);
 }
+
+Test(string, at_last_char) {
+    string_t s;
+
+    string_init(&s, "Marvin");
+    cr_assert_eq(s.at(&s, 6), -1);
+}
