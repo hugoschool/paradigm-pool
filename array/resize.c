@@ -11,6 +11,7 @@
 void array_resize(array_t *t, size_t size)
 {
     if (size == 0) {
+        free(t->_array);
         t->_array = NULL;
         t->_size = 0;
         return;
