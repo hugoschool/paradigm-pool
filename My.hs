@@ -10,3 +10,6 @@ mySucc a = a + 1
 
 myIsNeg :: Int -> Bool
 myIsNeg x = x < 0
+
+myAbs :: Int -> Int
+myAbs x = if myIsNeg x then x * (-1) else x
