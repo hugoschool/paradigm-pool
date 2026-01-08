@@ -113,3 +113,7 @@ myFilter f (x:xs) = if f x then x : myFilter f xs else myFilter f xs
 myFoldl :: (b -> a -> b) -> b -> [a] -> b
 myFoldl _ x [] = x
 myFoldl f x (y:ys) = myFoldl f (f x y) ys
+
+myFoldr :: (a -> b -> b) -> b -> [a] -> b
+myFoldr _ x [] = x
+myFoldr f x (y:ys) = f y (myFoldr f x ys)
