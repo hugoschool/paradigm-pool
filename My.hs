@@ -79,3 +79,8 @@ myDrop x (y:z) = myDrop (x - 1) z
 myAppend :: [a] -> [a] -> [a]
 myAppend [] y = y
 myAppend (x:xs) y = x : myAppend xs y
+
+myReverse :: [a] -> [a]
+myReverse [] = []
+myReverse (x:[]) = [x]
+myReverse (x:y) = myAppend (myReverse y) [x]
