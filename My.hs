@@ -109,3 +109,7 @@ myMap f (x:xs) = f x : (myMap f xs)
 myFilter :: (a -> Bool) -> [a] -> [a]
 myFilter _ [] = []
 myFilter f (x:xs) = if f x then x : myFilter f xs else myFilter f xs
+
+myFoldl :: (b -> a -> b) -> b -> [a] -> b
+myFoldl _ x [] = x
+myFoldl f x (y:ys) = myFoldl f (f x y) ys
