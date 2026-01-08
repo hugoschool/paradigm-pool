@@ -84,3 +84,7 @@ myReverse :: [a] -> [a]
 myReverse [] = []
 myReverse (x:[]) = [x]
 myReverse (x:y) = myAppend (myReverse y) [x]
+
+myInit :: [a] -> [a]
+myInit [] = error "Empty list"
+myInit x = myTake (myLength x - 1) x
