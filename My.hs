@@ -35,3 +35,6 @@ myFst (x, y) = x
 
 mySnd :: (a, b) -> b
 mySnd (x, y) = y
+
+mySwap :: (a , b) -> (b , a)
+mySwap (x, y) = (y, x)
