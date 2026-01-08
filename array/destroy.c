@@ -10,5 +10,6 @@
 
 void array_destroy(array_t *t)
 {
-    free(t->_array);
+    if (t->_array != NULL)
+        free(t->_array);
 }
