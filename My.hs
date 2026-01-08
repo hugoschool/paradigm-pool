@@ -8,6 +8,7 @@
 {-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
 {-# HLINT ignore "Use min" #-}
 {-# HLINT ignore "Use max" #-}
+{-# HLINT ignore "Use foldl" #-}
 
 mySucc :: Int -> Int
 mySucc a = a + 1
@@ -46,3 +47,12 @@ myHead [] = error "Empty list"
 myTail :: [a] -> [a]
 myTail (x:y) = y
 myTail [] = error "Empty list"
+
+myLengthInner :: [a] -> Int -> Int
+myLengthInner [] b = b
+myLengthInner (x:y) b = myLengthInner y (b + 1)
+
+myLength :: [a] -> Int
+myLength [] = 0
+myLength a = myLengthInner a 0
+
