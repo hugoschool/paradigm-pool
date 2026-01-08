@@ -23,3 +23,9 @@ myMin x y = if x <= y then x else y
 
 myMax :: Int -> Int -> Int
 myMax x y = if x <= y then y else x
+
+myTuple :: a -> b -> (a, b)
+myTuple x y = (x, y)
+
+myTruple :: a -> b -> c -> (a, b, c)
+myTruple x y z = (x, y, z)
