@@ -11,10 +11,10 @@
 Test(array, resize_simple) {
     array_t a;
     size_t len = 5;
-    size_t len2 = 10;
+    size_t new_len = 10;
 
     array_init(&a, len);
-    a.resize(&a, len2);
+    a.resize(&a, new_len);
 
-    cr_assert(a._size == (len + len2));
+    cr_assert(a._size == new_len);
 }
