@@ -29,3 +29,9 @@ myTuple x y = (x, y)
 
 myTruple :: a -> b -> c -> (a, b, c)
 myTruple x y z = (x, y, z)
+
+myFst :: (a, b) -> a
+myFst (x, y) = x
+
+mySnd :: (a, b) -> b
+mySnd (x, y) = y
