@@ -92,3 +92,8 @@ myInit x = myTake (myLength x - 1) x
 myLast :: [a] -> a
 myLast [] = error "Empty list"
 myLast x = myNth x (myLength x - 1)
+
+myZip :: [a] -> [b] -> [(a , b)]
+myZip _ [] = []
+myZip [] _ = []
+myZip (x:xs) (y:ys) = (x, y) : myZip xs ys
