@@ -101,3 +101,7 @@ myZip (x:xs) (y:ys) = (x, y) : myZip xs ys
 myUnzip :: [(a, b)] -> ([a], [b])
 myUnzip [] = ([], [])
 myUnzip ((a, b):xs) = (a : myFst(myUnzip xs), b : mySnd(myUnzip xs))
+
+myMap :: (a -> b) -> [a] -> [b]
+myMap _ [] = []
+myMap f (x:xs) = f x : (myMap f xs)
