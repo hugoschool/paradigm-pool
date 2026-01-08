@@ -16,7 +16,6 @@ Test(array, init_simple) {
 
     cr_assert_not_null(a._array);
     cr_assert(a._size == 5);
-    cr_assert(a._amount == 0);
     for (size_t i = 0; i < len; i++) {
         cr_assert_null(a._array[i]);
     }

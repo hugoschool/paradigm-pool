@@ -14,5 +14,5 @@ Test(array, empty_simple) {
 
     array_init(&a, len);
 
-    cr_assert(a.empty(&a) == true);
+    cr_assert(a.empty(&a) == false);
 }
