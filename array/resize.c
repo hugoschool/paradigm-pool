@@ -19,5 +19,7 @@ void array_resize(array_t *t, size_t size)
     t->_array = realloc(t->_array, size * sizeof(void *));
     if (t->_array == NULL)
         abort();
+    for (size_t i = t->_size; i < size; i++)
+        t->_array[i] = NULL;
     t->_size = size;
 }
