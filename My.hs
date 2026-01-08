@@ -117,3 +117,13 @@ myFoldl f x (y:ys) = myFoldl f (f x y) ys
 myFoldr :: (a -> b -> b) -> b -> [a] -> b
 myFoldr _ x [] = x
 myFoldr f x (y:ys) = f y (myFoldr f x ys)
+
+myInvFilter :: (a -> Bool) -> [a] -> [a]
+myInvFilter _ [] = []
+myInvFilter f (x:xs)
+    | f x == False = x : myInvFilter f xs
+    | otherwise = myInvFilter f xs
+
+myPartition :: (a -> Bool) -> [a] -> ([a], [a])
+myPartition _ [] = ([], [])
+myPartition f x = (myFilter f x, myInvFilter f x)
