@@ -75,3 +75,7 @@ myDrop :: Int -> [a] -> [a]
 myDrop 0 y = y
 myDrop _ [] = []
 myDrop x (y:z) = myDrop (x - 1) z
+
+myAppend :: [a] -> [a] -> [a]
+myAppend [] y = y
+myAppend (x:xs) y = x : myAppend xs y
