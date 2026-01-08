@@ -127,3 +127,28 @@ myInvFilter f (x:xs)
 myPartition :: (a -> Bool) -> [a] -> ([a], [a])
 myPartition _ [] = ([], [])
 myPartition f x = (myFilter f x, myInvFilter f x)
+
+myFilterQS :: (a -> a -> Bool) -> a -> [a] -> [a]
+myFilterQS _ _ [] = []
+myFilterQS f a (x:xs)
+    | f x a = x : myFilterQS f a xs
+    | otherwise = myFilterQS f a xs
+
+myInvFilterQS :: (a -> a -> Bool) -> a -> [a] -> [a]
+myInvFilterQS _ _ [] = []
+myInvFilterQS f a (x:xs)
+    | f x a == False = x : myInvFilterQS f a xs
+    | otherwise = myInvFilterQS f a xs
+
+myPartitionQS :: (a -> a -> Bool) -> a -> [a] -> ([a], [a])
+myPartitionQS _ _ [] = ([], [])
+myPartitionQS f a x = (myFilterQS f a x, myInvFilterQS f a x)
+
+-- this kind of looks like lisp lol
+myQuickSort :: (a -> a -> Bool) -> [a] -> [a]
+myQuickSort _ [] = []
+myQuickSort f (x:xs) =
+    myAppend
+        (myAppend
+            (myQuickSort f (myFst (myPartitionQS f x xs))) [x])
+        (myQuickSort f (mySnd (myPartitionQS f x xs)))
