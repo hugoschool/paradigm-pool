@@ -37,3 +37,8 @@ myLookup _ [] = Nothing
 myLookup a (x:xs)
     | a == fst x = Just (snd x)
     | otherwise = myLookup a xs
+
+maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+maybeDo _ Nothing _ = Nothing
+maybeDo _ _ Nothing = Nothing
+maybeDo f (Just x) (Just y) = Just (f x y)
