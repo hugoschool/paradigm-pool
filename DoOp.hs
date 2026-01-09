@@ -73,40 +73,40 @@ getLineLength = do
     return (length s)
 
 printAndGetLength :: String -> IO Int
-printAndGetLength x = do
-    putStrLn x
+printAndGetLength x =
+    putStrLn x >>
     return (length x)
 
 printBoxMiddle :: Int -> Char -> IO ()
 printBoxMiddle 0 _ = return ()
-printBoxMiddle len c = do
-    putChar c
+printBoxMiddle len c =
+    putChar c >>
     printBoxMiddle (len - 1) c
 
 printBoxTopBottom :: Int -> IO ()
-printBoxTopBottom len = do
-    putChar '+'
-    printBoxMiddle ((len - 1) * 2) '-'
-    putChar '+'
+printBoxTopBottom len =
+    putChar '+' >>
+    printBoxMiddle ((len - 1) * 2) '-' >>
+    putChar '+' >>
     putChar '\n'
 
 printBoxMiddlePart :: Int -> Int -> IO ()
 printBoxMiddlePart 0 _ = return ()
-printBoxMiddlePart i len = do
-    putChar '|'
-    printBoxMiddle ((len - 1) * 2) ' '
-    putChar '|'
-    putChar '\n'
+printBoxMiddlePart i len =
+    putChar '|' >>
+    printBoxMiddle ((len - 1) * 2) ' ' >>
+    putChar '|' >>
+    putChar '\n' >>
     printBoxMiddlePart (i - 1) len
 
 printBox :: Int -> IO ()
 printBox 0 = return ()
+printBox 1 = putStrLn "++"
 printBox len
     | len < 0 = return ()
-    | len == 1 = putStrLn "++"
-    | otherwise = do
-        printBoxTopBottom len
-        printBoxMiddlePart (len - 2) len
+    | otherwise =
+        printBoxTopBottom len >>
+        printBoxMiddlePart (len - 2) len >>
         printBoxTopBottom len
 
 concatLines :: Int -> IO String
