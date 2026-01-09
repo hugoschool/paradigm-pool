@@ -42,3 +42,26 @@ maybeDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
 maybeDo _ Nothing _ = Nothing
 maybeDo _ _ Nothing = Nothing
 maybeDo f (Just x) (Just y) = Just (f x y)
+
+-- maybeDoBind :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+-- maybeDoBind _ Nothing _ = Nothing
+-- maybeDoBind _ _ Nothing = Nothing
+-- maybeDoBind f x y = x y >>= f
+
+-- maybeDoDo :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+
+-- maybeDoFmap :: (a -> b -> c) -> Maybe a -> Maybe b -> Maybe c
+
+myIsDigit :: Char -> Bool
+myIsDigit a = myElem a ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9']
+
+strIsDigit :: [Char] -> Bool
+strIsDigit [] = True
+strIsDigit (x:xs)
+    | myIsDigit x == True = strIsDigit xs
+    | otherwise = False
+
+readInt :: [Char] -> Maybe Int
+readInt a
+    | strIsDigit a == True = Just (read a :: Int)
+    | otherwise = Nothing
