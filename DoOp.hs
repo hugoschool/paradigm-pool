@@ -71,3 +71,8 @@ getLineLength :: IO Int
 getLineLength = do
     s <- getLine
     return (length s)
+
+printAndGetLength :: String -> IO Int
+printAndGetLength x = do
+    putStrLn x
+    return (length x)
