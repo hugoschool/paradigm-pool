@@ -31,3 +31,9 @@ safeSuccFmap a = fmap (+1) a
 safeSuccBind :: Maybe Int -> Maybe Int
 safeSuccBind Nothing = Nothing
 safeSuccBind a = a >>= (\ x -> Just (x + 1))
+
+myLookup :: Eq a => a -> [(a, b)] -> Maybe b
+myLookup _ [] = Nothing
+myLookup a (x:xs)
+    | a == fst x = Just (snd x)
+    | otherwise = myLookup a xs
