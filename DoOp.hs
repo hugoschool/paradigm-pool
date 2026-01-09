@@ -27,3 +27,7 @@ safeSucc (Just a) = Just (a + 1)
 safeSuccFmap :: Maybe Int -> Maybe Int
 safeSuccFmap Nothing = Nothing
 safeSuccFmap a = fmap (+1) a
+
+safeSuccBind :: Maybe Int -> Maybe Int
+safeSuccBind Nothing = Nothing
+safeSuccBind a = a >>= (\ x -> Just (x + 1))
