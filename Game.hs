@@ -36,3 +36,8 @@ create "dead knight" = Just createKnight
 create "witch" = Just createWitch
 create "sorceress" = Just createSorceress
 create _ = Nothing
+
+equip :: Item -> Mob -> Maybe Mob
+equip _ Mummy = Nothing
+equip item (Skeleton (_)) = Just (Skeleton (item))
+equip item (Witch (_)) = Just (Witch (Just item))
