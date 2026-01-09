@@ -16,3 +16,7 @@ addInTree value Empty = Node Empty value Empty
 addInTree value (Node left mid right)
     | value < mid = Node (addInTree value left) mid right
     | value >= mid = Node left mid (addInTree value right)
+
+listToTree :: Ord a => [a] -> Tree a
+listToTree [] = Empty
+listToTree (elem:list) = addInTree elem (listToTree list)
