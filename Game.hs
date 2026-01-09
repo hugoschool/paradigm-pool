@@ -50,3 +50,18 @@ equip :: Item -> Mob -> Maybe Mob
 equip _ Mummy = Nothing
 equip item (Skeleton (_)) = Just (Skeleton (item))
 equip item (Witch (_)) = Just (Witch (Just item))
+
+class HasItem a where
+    getItem :: a -> Maybe Item
+    hasItem :: a -> Bool
+
+instance HasItem Mob where
+    getItem Mummy = Nothing
+    getItem (Skeleton (item)) = Just item
+    getItem (Witch (Nothing)) = Nothing
+    getItem (Witch (Just item)) = Just item
+
+    hasItem Mummy = False
+    hasItem (Skeleton (_)) = True
+    hasItem (Witch (Nothing)) = False
+    hasItem (Witch (Just _)) = True
