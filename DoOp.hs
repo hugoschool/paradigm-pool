@@ -10,3 +10,12 @@ myElem _ [] = False
 myElem i (x:xs)
     | i == x = True
     | otherwise = myElem i xs
+
+safeDiv :: Int -> Int -> Maybe Int
+safeDiv _ 0 = Nothing
+safeDiv x y = Just (div x y)
+
+safeNth :: [a] -> Int -> Maybe a
+safeNth [] _ = Nothing
+safeNth (x:xs) 0 = Just x
+safeNth (x:xs) i = safeNth xs (i - 1)
