@@ -19,3 +19,7 @@ safeNth :: [a] -> Int -> Maybe a
 safeNth [] _ = Nothing
 safeNth (x:xs) 0 = Just x
 safeNth (x:xs) i = safeNth xs (i - 1)
+
+safeSucc :: Maybe Int -> Maybe Int
+safeSucc Nothing = Nothing
+safeSucc (Just a) = Just (a + 1)
