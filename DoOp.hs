@@ -23,3 +23,7 @@ safeNth (x:xs) i = safeNth xs (i - 1)
 safeSucc :: Maybe Int -> Maybe Int
 safeSucc Nothing = Nothing
 safeSucc (Just a) = Just (a + 1)
+
+safeSuccFmap :: Maybe Int -> Maybe Int
+safeSuccFmap Nothing = Nothing
+safeSuccFmap a = fmap (+1) a
