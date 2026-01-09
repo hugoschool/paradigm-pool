@@ -103,7 +103,7 @@ printBox :: Int -> IO ()
 printBox 0 = return ()
 printBox len
     | len < 0 = return ()
-    | len == 1 = putStrLn "+"
+    | len == 1 = putStrLn "++"
     | otherwise = do
         printBoxTopBottom len
         printBoxMiddlePart (len - 2) len
