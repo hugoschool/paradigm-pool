@@ -115,3 +115,8 @@ concatLines n = do
     s <- getLine
     line <- concatLines (n - 1)
     return (s ++ line)
+
+getInt :: IO (Maybe Int)
+getInt = do
+    s <- getLine
+    return ((return s) >>= readInt)
