@@ -108,3 +108,10 @@ printBox len
         printBoxTopBottom len
         printBoxMiddlePart (len - 2) len
         printBoxTopBottom len
+
+concatLines :: Int -> IO String
+concatLines 0 = return ""
+concatLines n = do
+    s <- getLine
+    line <- concatLines (n - 1)
+    return (s ++ line)
