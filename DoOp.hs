@@ -64,7 +64,8 @@ strIsDigit (x:xs)
 readInt :: [Char] -> Maybe Int
 readInt a
     | length a == 0 = Nothing
-    | strIsDigit a == True = Just (read a :: Int)
+    | strIsDigit a == True || (head a == '-' && strIsDigit (tail a))
+        = Just (read a :: Int)
     | otherwise = Nothing
 
 getLineLength :: IO Int
