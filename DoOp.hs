@@ -5,6 +5,9 @@
 -- DoOp.hs
 -}
 
+import System.Environment (getArgs)
+import System.Exit (exitWith, ExitCode(ExitFailure))
+
 myElem :: Eq a => a -> [a] -> Bool
 myElem _ [] = False
 myElem i (x:xs)
@@ -121,3 +124,37 @@ getInt :: IO (Maybe Int)
 getInt = do
     s <- getLine
     return ((return s) >>= readInt)
+
+verifyArgs :: [String] -> IO ()
+verifyArgs [] = exitWith (ExitFailure 84)
+verifyArgs x
+    | length x /= 3 = exitWith (ExitFailure 84)
+    | otherwise = return ()
+
+doOpInner :: Maybe Int -> String -> Maybe Int -> IO (Maybe Int)
+doOpInner Nothing _ _ = exitWith (ExitFailure 84)
+doOpInner _ _ Nothing = exitWith (ExitFailure 84)
+doOpInner a "+" b = return (maybeDo (+) a b)
+doOpInner a "-" b = return (maybeDo (-) a b)
+doOpInner a "*" b = return (maybeDo (*) a b)
+doOpInner (Just a) "/" (Just b) = return (safeDiv a b)
+doOpInner a "%" b = return (maybeDo (mod) a b)
+doOpInner _ _ _ = exitWith (ExitFailure 84)
+
+printResult :: Maybe Int -> IO ()
+printResult Nothing = exitWith (ExitFailure 84)
+printResult (Just x) = print x
+
+doOp :: [String] -> IO ()
+doOp x = do
+    result <- doOpInner (readInt (x !! 0)) (x !! 1) (readInt (x !! 2))
+    printResult result
+
+    return ()
+
+main :: IO ()
+main = do
+    x <- getArgs
+    verifyArgs x
+
+    doOp x
