@@ -61,7 +61,13 @@ strIsDigit (x:xs)
     | myIsDigit x == True = strIsDigit xs
     | otherwise = False
 
+-- TODO: fix the `readInt " 4 "` not having the same behavior as `readMaybe " 4 " :: Maybe Int`
 readInt :: [Char] -> Maybe Int
 readInt a
     | strIsDigit a == True = Just (read a :: Int)
     | otherwise = Nothing
+
+getLineLength :: IO Int
+getLineLength = do
+    s <- getLine
+    return (length s)
