@@ -1,0 +1,14 @@
+{-
+-- EPITECH PROJECT, 2026
+-- day03
+-- File description:
+-- Tree.hs
+-}
+
+data Tree a = Empty | Node (Tree a) a (Tree a) deriving (Show)
+
+addInTree :: Ord a => a -> Tree a -> Tree a
+addInTree value Empty = Node Empty value Empty
+addInTree value (Node left mid right)
+    | value < mid = Node (addInTree value left) mid right
+    | value >= mid = Node left mid (addInTree value right)
