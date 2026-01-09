@@ -11,6 +11,13 @@ instance Functor Tree where
     fmap f Empty = Empty
     fmap f (Node left mid right) = Node (fmap f left) (f mid) (fmap f right)
 
+instance Foldable Tree where
+    foldl _ a Empty = a
+    foldl f a x = foldl f a (treeToList x)
+
+    foldr _ a Empty = a
+    foldr f a x = foldr f a (treeToList x)
+
 addInTree :: Ord a => a -> Tree a -> Tree a
 addInTree value Empty = Node Empty value Empty
 addInTree value (Node left mid right)
