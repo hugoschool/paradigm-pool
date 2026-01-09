@@ -20,3 +20,10 @@ addInTree value (Node left mid right)
 listToTree :: Ord a => [a] -> Tree a
 listToTree [] = Empty
 listToTree (elem:list) = addInTree elem (listToTree list)
+
+treeToList :: Tree a -> [a]
+treeToList Empty = []
+treeToList (Node left mid right) = treeToList left ++ [mid] ++ treeToList right
+
+treeSort :: Ord a => [a] -> [a]
+treeSort list = treeToList (listToTree list)
