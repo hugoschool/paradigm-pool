@@ -16,7 +16,7 @@ myQuickSort a (b:c) = let left = myQuickSort a [i | i <- c, (a i b) == True]
 
 swap :: [Int] -> [Int]
 swap (x:[]) = [x]
-swap (x:xs) = [last xs] ++ (init xs) ++ [x]
+swap (x:y:xs) = [y] ++ [x] ++ xs
 
 funcSA :: ([Int], [Int]) -> ([Int], [Int])
 funcSA ([], b) = ([], b)
