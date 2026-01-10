@@ -20,11 +20,18 @@ checkOperations :: [String] -> Bool
 checkOperations [] = True
 checkOperations (x:xs)
             | elem x ["sa", "sb", "sc", "pa", "pb", "ra",
-                "rb", "rr", "rra", "rrb", "rrr"]== False = False
+                "rb", "rr", "rra", "rrb", "rrr"] == False = False
             | otherwise = checkOperations xs
 
-errorHandling :: [String] -> Bool
-errorHandling array = checkOperations array
+checkArgs :: [String] -> Bool
+checkArgs [] = True
+checkArgs (x:xs) | (isInt x) == False = False
+                 | otherwise = checkArgs xs
+
+errorHandling :: [String] -> [String] -> Bool
+errorHandling args array | (checkOperations array) == False = False
+                         | (checkArgs args) == False = False
+                         | otherwise = True
 
 funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
 funcDoNothing (a, b) = (a, b)
@@ -57,7 +64,9 @@ isSorted list
 
 checkResults :: ([Int], [Int]) -> IO()
 checkResults (a,b)
-            | length b /= 0 || isSorted a == False = putStr "KO: " >> print (a, b) >> exitWith (ExitFailure 84)
+            | length b /= 0 || isSorted a == False = putStr "KO: "
+                >> print (a, b)
+                >> exitWith (ExitFailure 84)
             | otherwise = putStrLn "OK"
 
 main :: IO ()
@@ -65,5 +74,5 @@ main = do
     args <- getArgs
     line <- getLine
     let array = words line -- fonctionne
-    if errorHandling args then exitWith (ExitFailure 84)
+    if (errorHandling args array) == False then exitWith (ExitFailure 84)
     else checkResults (doOperations ((stringArrayToIntArray args), []) array)
