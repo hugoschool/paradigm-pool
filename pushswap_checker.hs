@@ -7,7 +7,7 @@
 
 import System.Environment (getArgs)
 import System.Exit (exitWith, ExitCode (ExitFailure))
-import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, funcRRA, funcRRB, funcRRR)
+import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, funcRRA, funcRRB, funcRRR, myQuickSort)
 
 isDigit :: [Char] -> Bool
 isDigit [] = True
@@ -16,8 +16,14 @@ isDigit (a:b) = if (elem a ['0'..'9']) then isDigit b else False
 isInt :: [Char] -> Bool
 isInt a = (isDigit a) || ((head a) == '-' && (isDigit (tail a)))
 
+checkOperations :: [String] -> Bool
+checkOperations [] = True
+checkOperations (x:xs) 
+            | elem x ["sa", "sb", "sc", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"] == False = False
+            | otherwise = checkOperations xs
+
 errorHandling :: [String] -> Bool
-errorHandling _ = True
+errorHandling array = checkOperations array
 
 funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
 funcDoNothing (a, b) = (a, b) 
@@ -34,12 +40,30 @@ matchFunc "rr" = funcRR
 matchFunc "rra" = funcRRA
 matchFunc "rrb" = funcRRB
 matchFunc "rrr" = funcRRR
-matchFunc _ = funcDoNothing -- Default case
+matchFunc _ = funcPB -- Default case
+
+doOperations :: ([Int], [Int]) -> [String] -> ([Int], [Int])
+doOperations tuple (x:[]) = (matchFunc x) tuple
+doOperations tuple (x:xs) = doOperations ((matchFunc x) tuple) xs
+
+stringArrayToIntArray :: [String] -> [Int]
+stringArrayToIntArray array = [read i | i <- array]
+
+isSorted :: [Int] -> Bool
+isSorted list
+        | list == myQuickSort (>) list = True
+        | otherwise = False
+
+checkResults :: ([Int], [Int]) -> IO()
+checkResults (a,b)
+            | length b /= 0 || isSorted a == False = print ((a,b))
+            | otherwise = putStrLn "OK"
 
 main :: IO ()
 main = do
     args <- getArgs
     line <- getLine
-    let array = words line -- jsp si ça va compiler.. faire un let?
+    let array = words line -- fonctionne
     if errorHandling args then exitWith (ExitFailure 84)
-    else putStrLn "Hello world"
+    else checkResults (doOperations ((stringArrayToIntArray args), []) array)
+    

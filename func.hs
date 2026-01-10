@@ -11,7 +11,7 @@ myQuickSort :: (a -> a -> Bool) -> [a] -> [a]
 myQuickSort _ [] = []
 myQuickSort a (b:c) = let left = myQuickSort a [i | i <- c, (a i b) == True]
                           right = myQuickSort a [i | i <- c, (a i b) == False]
-                      in (myAppend (myAppend left [b]) (right))
+                      in (left ++ [b] ++ right)
 
 
 swap :: [Int] -> [Int]
