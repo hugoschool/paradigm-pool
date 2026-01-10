@@ -22,3 +22,27 @@ funcSC ([], []) = ([], [])
 funcSC ([], b) = ([], swap b)
 funcSC (a, []) = (swap a, [])
 funcSC (a, b) = (swap a, swap b)
+
+funcPA :: ([Int], [Int]) -> ([Int], [Int])
+funcPA ([], b) = ([], b)
+
+funcPB :: ([Int], [Int]) -> ([Int], [Int])
+funcPB (a, b) = (a, b)
+
+funcRA :: ([Int], [Int]) -> ([Int], [Int])
+funcRA (a, b) = (a, b)
+
+funcRB :: ([Int], [Int]) -> ([Int], [Int])
+funcRB (a, b) = (a, b)
+
+funcRR :: ([Int], [Int]) -> ([Int], [Int])
+funcRR (a, b) = (a, b)
+
+funcRRA :: ([Int], [Int]) -> ([Int], [Int])
+funcRRA (a, b) = (a, b)
+
+funcRRB :: ([Int], [Int]) -> ([Int], [Int])
+funcRRB (a, b) = (a, b)
+
+funcRRR :: ([Int], [Int]) -> ([Int], [Int])
+funcRRR (a, b) = (a, b)
