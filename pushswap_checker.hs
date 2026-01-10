@@ -80,5 +80,8 @@ main = do
     args <- getArgs
     line <- getLine
     let array = words line
-    if errorHandling args array == False then exitWith (ExitFailure 84)
-    else checkResults (doOperations (stringArrayToIntArray args, []) array) line
+
+    if errorHandling args array == False then
+        exitWith (ExitFailure 84)
+    else
+        checkResults (doOperations (stringArrayToIntArray args, []) array) line
