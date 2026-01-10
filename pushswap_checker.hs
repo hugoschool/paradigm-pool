@@ -8,10 +8,11 @@
 {-# HLINT ignore "Redundant ==" #-}
 {-# HLINT ignore "Use foldr" #-}
 {-# HLINT ignore "Use null" #-}
+{-# HLINT ignore "Use void" #-}
 
 import System.Environment (getArgs)
 import System.Exit (exitWith, ExitCode (ExitFailure))
-import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, funcRRA, funcRRB, funcRRR, myQuickSort)
+import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, funcRRA, funcRRB, funcRRR, myQuickSort, funcDoNothing)
 
 isDigit :: [Char] -> Bool
 isDigit [] = True
@@ -38,9 +39,6 @@ errorHandling args array _ | checkOperations array == False = False
                            | checkArgs args == False = False
                            | otherwise = True
 
-funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
-funcDoNothing (a, b) = (a, b)
-
 matchFunc :: [Char] -> (([Int],[Int]) -> ([Int], [Int]))
 matchFunc "sa" = funcSA
 matchFunc "sb" = funcSB
@@ -53,7 +51,7 @@ matchFunc "rr" = funcRR
 matchFunc "rra" = funcRRA
 matchFunc "rrb" = funcRRB
 matchFunc "rrr" = funcRRR
-matchFunc _ = funcPB
+matchFunc _ = funcDoNothing
 
 doOperations :: ([Int], [Int]) -> [String] -> ([Int], [Int])
 doOperations tuple [x] = matchFunc x tuple

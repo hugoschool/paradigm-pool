@@ -79,3 +79,6 @@ funcRRR ([], []) = ([], [])
 funcRRR ([], b) = ([], rrotate b)
 funcRRR (a, []) = (rrotate a, [])
 funcRRR (a, b) = (rrotate a, rrotate b)
+
+funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
+funcDoNothing x = x
