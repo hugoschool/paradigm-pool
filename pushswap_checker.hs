@@ -7,7 +7,22 @@
 
 import System.Exit (exitWith, ExitCode (ExitFailure))
 
+
+errorHandling :: [String] -> Bool
+errorHandling _ = False
+
+funcSA :: [Int] -> [Int]
+
+funcPA :: [Int] ->Int -> [Int]
+
+matchFunc :: [Char] -> ([Int] -> [Int])
+matchFunc "sa" = funcSA
+matchFunc "pa" 
+
+matchArgsReturnType
+
 main :: IO ()
 main = do
-    putStrLn "Hello world"
-    exitWith (ExitFailure 84)
+    args <- getArgs
+    if errorHandling args then exitWith (ExitFailure 84)
+    else putStrLn "Hello world"
