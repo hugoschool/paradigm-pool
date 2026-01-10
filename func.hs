@@ -4,7 +4,7 @@
 -- File description:
 -- func.hs
 -}
-
+module Func where
 swap :: [Int] -> [Int]
 swap (x:[]) = [x]
 swap (x:xs) = [last xs] ++ (init xs) ++ [x]

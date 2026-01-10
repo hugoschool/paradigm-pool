@@ -1,6 +1,7 @@
 GHC	:=	ghc
 
-SRC	:=	pushswap_checker.hs
+SRC	:=	pushswap_checker.hs \
+		func.hs
 
 BINARY	:=	pushswap_checker
 

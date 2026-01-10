@@ -6,7 +6,7 @@
 -}
 
 import System.Exit (exitWith, ExitCode (ExitFailure))
-
+import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, funcRRA, funcRRB, funcRRR)
 isDigit :: [Char] -> Bool
 isDigit [] = True
 isDigit (a:b) = if (myElem a ['0'..'9']) then isDigit b else False
