@@ -28,10 +28,11 @@ checkArgs [] = True
 checkArgs (x:xs) | (isInt x) == False = False
                  | otherwise = checkArgs xs
 
-errorHandling :: [String] -> [String] -> Bool
-errorHandling args array | (checkOperations array) == False = False
-                         | (checkArgs args) == False = False
-                         | otherwise = True
+errorHandling :: [String] -> [String] -> String -> Bool
+errorHandling _ _ "" = False
+errorHandling args array _ | (checkOperations array) == False = False
+                           | (checkArgs args) == False = False
+                           | otherwise = True
 
 funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
 funcDoNothing (a, b) = (a, b)
@@ -74,5 +75,5 @@ main = do
     args <- getArgs
     line <- getLine
     let array = words line -- fonctionne
-    if (errorHandling args array) == False then exitWith (ExitFailure 84)
+    if (errorHandling args array line) == False then exitWith (ExitFailure 84)
     else checkResults (doOperations ((stringArrayToIntArray args), []) array)
