@@ -19,7 +19,8 @@ isInt a = (isDigit a) || ((head a) == '-' && (isDigit (tail a)))
 checkOperations :: [String] -> Bool
 checkOperations [] = True
 checkOperations (x:xs) 
-            | elem x ["sa", "sb", "sc", "pa", "pb", "ra", "rb", "rr", "rra", "rrb", "rrr"] == False = False
+            | elem x ["sa", "sb", "sc", "pa", "pb", "ra",
+                "rb", "rr", "rra", "rrb", "rrr"]== False = False
             | otherwise = checkOperations xs
 
 errorHandling :: [String] -> Bool
@@ -51,7 +52,7 @@ stringArrayToIntArray array = [read i | i <- array]
 
 isSorted :: [Int] -> Bool
 isSorted list
-        | list == myQuickSort (>) list = True
+        | list == (myQuickSort (<) list) = True
         | otherwise = False
 
 checkResults :: ([Int], [Int]) -> IO()
