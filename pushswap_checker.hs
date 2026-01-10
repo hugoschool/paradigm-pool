@@ -33,11 +33,10 @@ checkArgs [] = True
 checkArgs (x:xs) | isInt x == False = False
                  | otherwise = checkArgs xs
 
-errorHandling :: [String] -> [String] -> String -> Bool
-errorHandling _ _ "" = False
-errorHandling args array _ | checkOperations array == False = False
-                           | checkArgs args == False = False
-                           | otherwise = True
+errorHandling :: [String] -> [String] -> Bool
+errorHandling args array | checkOperations array == False = False
+                         | checkArgs args == False = False
+                         | otherwise = True
 
 matchFunc :: [Char] -> (([Int],[Int]) -> ([Int], [Int]))
 matchFunc "sa" = funcSA
@@ -54,6 +53,7 @@ matchFunc "rrr" = funcRRR
 matchFunc _ = funcDoNothing
 
 doOperations :: ([Int], [Int]) -> [String] -> ([Int], [Int])
+doOperations tuple [] = tuple
 doOperations tuple [x] = matchFunc x tuple
 doOperations tuple (x:xs) = doOperations (matchFunc x tuple) xs
 
@@ -65,8 +65,11 @@ isSorted list
         | list == myQuickSort (<) list = True
         | otherwise = False
 
-checkResults :: ([Int], [Int]) -> IO()
-checkResults (a,b)
+checkResults :: ([Int], [Int]) -> String -> IO ()
+checkResults (a,b) ""
+    | isSorted a = putStrLn "OK" >> return ()
+    | otherwise = putStrLn "KO" >> return ()
+checkResults (a,b) line
             | length b /= 0 || isSorted a == False = putStr "KO: "
                 >> print (a, b)
                 >> exitWith (ExitFailure 84)
@@ -77,5 +80,5 @@ main = do
     args <- getArgs
     line <- getLine
     let array = words line
-    if errorHandling args array line == False then exitWith (ExitFailure 84)
-    else checkResults (doOperations (stringArrayToIntArray args, []) array)
+    if errorHandling args array == False then exitWith (ExitFailure 84)
+    else checkResults (doOperations (stringArrayToIntArray args, []) array) line
