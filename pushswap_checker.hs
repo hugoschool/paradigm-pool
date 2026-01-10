@@ -4,6 +4,10 @@
 -- File description:
 -- pushswap_checker.hs
 -}
+{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+{-# HLINT ignore "Redundant ==" #-}
+{-# HLINT ignore "Use foldr" #-}
+{-# HLINT ignore "Use null" #-}
 
 import System.Environment (getArgs)
 import System.Exit (exitWith, ExitCode (ExitFailure))
@@ -11,10 +15,10 @@ import Func (funcSA, funcSB, funcSC, funcPA, funcPB, funcRA, funcRB, funcRR, fun
 
 isDigit :: [Char] -> Bool
 isDigit [] = True
-isDigit (a:b) = if (elem a ['0'..'9']) then isDigit b else False
+isDigit (a:b) = elem a ['0'..'9'] && isDigit b
 
 isInt :: [Char] -> Bool
-isInt a = (isDigit a) || ((head a) == '-' && (isDigit (tail a)))
+isInt a = isDigit a || (head a == '-' && isDigit (tail a))
 
 checkOperations :: [String] -> Bool
 checkOperations [] = True
@@ -25,13 +29,13 @@ checkOperations (x:xs)
 
 checkArgs :: [String] -> Bool
 checkArgs [] = True
-checkArgs (x:xs) | (isInt x) == False = False
+checkArgs (x:xs) | isInt x == False = False
                  | otherwise = checkArgs xs
 
 errorHandling :: [String] -> [String] -> String -> Bool
 errorHandling _ _ "" = False
-errorHandling args array _ | (checkOperations array) == False = False
-                           | (checkArgs args) == False = False
+errorHandling args array _ | checkOperations array == False = False
+                           | checkArgs args == False = False
                            | otherwise = True
 
 funcDoNothing :: ([Int], [Int]) -> ([Int], [Int])
@@ -49,18 +53,18 @@ matchFunc "rr" = funcRR
 matchFunc "rra" = funcRRA
 matchFunc "rrb" = funcRRB
 matchFunc "rrr" = funcRRR
-matchFunc _ = funcPB -- Default case
+matchFunc _ = funcPB
 
 doOperations :: ([Int], [Int]) -> [String] -> ([Int], [Int])
-doOperations tuple (x:[]) = (matchFunc x) tuple
-doOperations tuple (x:xs) = doOperations ((matchFunc x) tuple) xs
+doOperations tuple [x] = matchFunc x tuple
+doOperations tuple (x:xs) = doOperations (matchFunc x tuple) xs
 
 stringArrayToIntArray :: [String] -> [Int]
 stringArrayToIntArray array = [read i | i <- array]
 
 isSorted :: [Int] -> Bool
 isSorted list
-        | list == (myQuickSort (<) list) = True
+        | list == myQuickSort (<) list = True
         | otherwise = False
 
 checkResults :: ([Int], [Int]) -> IO()
@@ -74,6 +78,6 @@ main :: IO ()
 main = do
     args <- getArgs
     line <- getLine
-    let array = words line -- fonctionne
-    if (errorHandling args array line) == False then exitWith (ExitFailure 84)
-    else checkResults (doOperations ((stringArrayToIntArray args), []) array)
+    let array = words line
+    if errorHandling args array line == False then exitWith (ExitFailure 84)
+    else checkResults (doOperations (stringArrayToIntArray args, []) array)

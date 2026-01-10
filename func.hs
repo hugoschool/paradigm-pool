@@ -4,18 +4,21 @@
 -- File description:
 -- func.hs
 -}
+{-# OPTIONS_GHC -Wno-unrecognised-pragmas #-}
+{-# HLINT ignore "Use :" #-}
+{-# HLINT ignore "Redundant ==" #-}
 
 module Func where
 
 myQuickSort :: (a -> a -> Bool) -> [a] -> [a]
 myQuickSort _ [] = []
-myQuickSort a (b:c) = let left = myQuickSort a [i | i <- c, (a i b) == True]
-                          right = myQuickSort a [i | i <- c, (a i b) == False]
+myQuickSort a (b:c) = let left = myQuickSort a [i | i <- c, a i b == True]
+                          right = myQuickSort a [i | i <- c, a i b == False]
                       in (left ++ [b] ++ right)
 
 
 swap :: [Int] -> [Int]
-swap (x:[]) = [x]
+swap [x] = [x]
 swap (x:y:xs) = [y] ++ [x] ++ xs
 
 funcSA :: ([Int], [Int]) -> ([Int], [Int])
@@ -35,11 +38,11 @@ funcSC (a, b) = (swap a, swap b)
 
 funcPA :: ([Int], [Int]) -> ([Int], [Int])
 funcPA (a, []) = (a, [])
-funcPA (a, (x:xs)) = ([x] ++ a, xs)
+funcPA (a, x:xs) = ([x] ++ a, xs)
 
 funcPB :: ([Int], [Int]) -> ([Int], [Int])
 funcPB ([], b) = ([], b)
-funcPB ((x:xs), b) = (xs, [x] ++ b)
+funcPB (x:xs, b) = (xs, [x] ++ b)
 
 
 rotate :: [Int] -> [Int]
@@ -61,7 +64,7 @@ funcRR (a, b) = (rotate a, rotate b)
 
 
 rrotate :: [Int] -> [Int]
-rrotate x = [last x] ++ (init x)
+rrotate x = [last x] ++ init x
 
 funcRRA :: ([Int], [Int]) -> ([Int], [Int])
 funcRRA ([], b) = ([], b)
