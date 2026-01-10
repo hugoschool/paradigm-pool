@@ -7,6 +7,13 @@
 
 module Func where
 
+myQuickSort :: (a -> a -> Bool) -> [a] -> [a]
+myQuickSort _ [] = []
+myQuickSort a (b:c) = let left = myQuickSort a [i | i <- c, (a i b) == True]
+                          right = myQuickSort a [i | i <- c, (a i b) == False]
+                      in (myAppend (myAppend left [b]) (right))
+
+
 swap :: [Int] -> [Int]
 swap (x:[]) = [x]
 swap (x:xs) = [last xs] ++ (init xs) ++ [x]
