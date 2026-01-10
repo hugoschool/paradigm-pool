@@ -4,7 +4,9 @@
 -- File description:
 -- func.hs
 -}
+
 module Func where
+
 swap :: [Int] -> [Int]
 swap (x:[]) = [x]
 swap (x:xs) = [last xs] ++ (init xs) ++ [x]
@@ -23,26 +25,47 @@ funcSC ([], b) = ([], swap b)
 funcSC (a, []) = (swap a, [])
 funcSC (a, b) = (swap a, swap b)
 
+
 funcPA :: ([Int], [Int]) -> ([Int], [Int])
-funcPA ([], b) = ([], b)
+funcPA (a, []) = (a, [])
+funcPA (a, (x:xs)) = ([x] ++ a, xs)
 
 funcPB :: ([Int], [Int]) -> ([Int], [Int])
-funcPB (a, b) = (a, b)
+funcPB ([], b) = ([], b)
+funcPB ((x:xs), b) = (xs, [x] ++ b)
+
+
+rotate :: [Int] -> [Int]
+rotate (x:xs) = xs ++ [x]
 
 funcRA :: ([Int], [Int]) -> ([Int], [Int])
-funcRA (a, b) = (a, b)
+funcRA ([], b) = ([], b)
+funcRA (a, b) = (rotate a, b)
 
 funcRB :: ([Int], [Int]) -> ([Int], [Int])
-funcRB (a, b) = (a, b)
+funcRB (a, []) = (a, [])
+funcRB (a, b) = (a, rotate b)
 
 funcRR :: ([Int], [Int]) -> ([Int], [Int])
-funcRR (a, b) = (a, b)
+funcRR ([], []) = ([], [])
+funcRR ([], b) = ([], rotate b)
+funcRR (a, []) = (rotate a, [])
+funcRR (a, b) = (rotate a, rotate b)
+
+
+rrotate :: [Int] -> [Int]
+rrotate x = [last x] ++ (init x)
 
 funcRRA :: ([Int], [Int]) -> ([Int], [Int])
-funcRRA (a, b) = (a, b)
+funcRRA ([], b) = ([], b)
+funcRRA (a, b) = (rrotate a, b)
 
 funcRRB :: ([Int], [Int]) -> ([Int], [Int])
-funcRRB (a, b) = (a, b)
+funcRRB (a, []) = (a, [])
+funcRRB (a, b) = (a, rrotate b)
 
 funcRRR :: ([Int], [Int]) -> ([Int], [Int])
-funcRRR (a, b) = (a, b)
+funcRRR ([], []) = ([], [])
+funcRRR ([], b) = ([], rrotate b)
+funcRRR (a, []) = (rrotate a, [])
+funcRRR (a, b) = (rrotate a, rrotate b)
