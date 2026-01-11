@@ -21,7 +21,7 @@ instance Show Mob where
     show (Skeleton (item)) = "skeleton holding a " ++ show item
     show (Witch (Nothing)) = "witch"
     show (Witch (Just MagicWand)) = "sorceress"
-    show (Witch (item)) = "witch holding a " ++ show item
+    show (Witch (Just item)) = "witch holding a " ++ show item
 
 createMummy :: Mob
 createMummy = Mummy
