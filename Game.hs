@@ -53,7 +53,9 @@ equip item (Witch (_)) = Just (Witch (Just item))
 
 class HasItem a where
     getItem :: a -> Maybe Item
+
     hasItem :: a -> Bool
+    hasItem x = getItem x /= Nothing
 
 instance HasItem Mob where
     getItem Mummy = Nothing
