@@ -3,12 +3,12 @@
 
 Student::Student(std::string name) : _name(name), _energy_points(100)
 {
-    std::cout << "Student [" << _name << "]: I'm ready to learn C++." << std::endl;
+    std::cout << "Student " << _name << ": I'm ready to learn C++." << std::endl;
 }
 
 Student::~Student()
 {
-    std::cout << "Student [" << _name << "]: Wow, much learning today, very smart, such C++." << std::endl;
+    std::cout << "Student " << _name << ": Wow, much learning today, very smart, such C++." << std::endl;
 }
 
 bool Student::learn(std::string text)
@@ -24,7 +24,7 @@ bool Student::learn(std::string text)
         _energy_points = _energy_points - 42;
     }
 
-    std::cout << "Student [" << _name << "]: " << replaced << std::endl;
+    std::cout << "Student " << _name << ": " << replaced << std::endl;
     return true;
 }
 
@@ -52,6 +52,6 @@ void Student::drink(std::string drink)
         _add_energy_points(1);
     }
 
-    std::cout << "Student [" << _name << "]: " << text << std::endl;
+    std::cout << "Student " << _name << ": " << text << std::endl;
 }
 
