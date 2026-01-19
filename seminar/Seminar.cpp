@@ -13,7 +13,24 @@ Seminar::~Seminar()
 
 void Seminar::run()
 {
-    if (_assistants.empty() || _dean == nullptr || _students.size() < 1) {
+    bool emptyAssistants = true;
+    bool emptyStudents = true;
+
+    for (int i = 0; i < _assistants.size(); i++) {
+        if (_assistants[i]) {
+            emptyAssistants = false;
+            break;
+        }
+    }
+
+    for (int i = 0; i < _students.size(); i++) {
+        if (_students[i]) {
+            emptyStudents = false;
+            break;
+        }
+    }
+
+    if (_dean == nullptr || emptyAssistants || emptyStudents) {
         std::cout << "Seminar: A C++ seminar needs at least one Dean of Studies, one Assistant and one Student." << std::endl;
         return;
     }
