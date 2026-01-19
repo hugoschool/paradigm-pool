@@ -58,8 +58,12 @@ int main(void)
         if (i != 2)
             continue;
 
-        // TODO: use a stringstream with setprecision instead!!
-        nb = std::stof(nb_str);
+        std::istringstream nb_ss(nb_str);
+        nb_ss >> nb;
+
+        if (nb_ss.fail()) {
+            continue;
+        }
 
         std::cout.precision(3);
         std::cout.setf(std::ios::fixed, std::ios::floatfield);
