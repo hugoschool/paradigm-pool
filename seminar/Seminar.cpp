@@ -17,6 +17,49 @@ void Seminar::run()
         std::cout << "Seminar: A C++ seminar needs at least one Dean of Studies, one Assistant and one Student." << std::endl;
         return;
     }
+
+    std::cout << "Seminar: Begining 6th day of seminar." << std::endl;
+    std::cout << "Dean of Studies: " << _dean->getName() << std::endl;
+
+    std::cout << "Teaching assistants: ";
+    for (int i = 0; i < _assistants.size(); i++) {
+        std::cout << _assistants[i]->getId();
+        if (i == (_assistants.size() - 1)) {
+            std::cout << std::endl;
+        } else {
+            std::cout << ", ";
+        }
+    }
+
+    std::cout << "Students: ";
+    for (int i = 0; i < _students.size(); i++) {
+        std::cout << _students[i]->getName();
+        if (i == (_students.size() - 1)) {
+            std::cout << std::endl;
+        } else {
+            std::cout << ", ";
+        }
+    }
+
+    _dean->timeCheck();
+    for (Assistant *assistant : _assistants) {
+        assistant->timeCheck();
+    }
+
+    int current_assistant = 0;
+    // uhh is this good enough?
+    for (int i = 0; i < 5; i++) {
+        for (Student *student : _students) {
+            _dean->teachStudent(student, "I'm learning C++!");
+            _assistants[current_assistant]->helpStudent(student);
+            current_assistant = (current_assistant + 1) % _assistants.size();
+        }
+    }
+
+    _dean->timeCheck();
+    for (Assistant *assistant : _assistants) {
+        assistant->timeCheck();
+    }
 }
 
 // whole function is yucky actually but whatever
