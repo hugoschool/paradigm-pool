@@ -27,7 +27,7 @@ bool Student::learn(std::string text)
     }
 
     std::cout << "Student " << _name << ": " << replaced << std::endl;
-    return true;
+    return value;
 }
 
 void Student::_add_energy_points(int amount)

@@ -33,8 +33,6 @@ void Dean::teachStudent(Student *student, std::string lesson)
     std::ofstream file(filename);
     std::string random_drink(drinks[std::rand() % 5]);
 
-    std::cout << random_drink << std::endl;
-
     file << random_drink;
 
     file.close();
