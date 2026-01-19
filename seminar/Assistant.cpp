@@ -57,3 +57,8 @@ void Assistant::timeCheck()
     }
     _isWorking = !_isWorking;
 }
+
+int Assistant::getId()
+{
+    return _id;
+}

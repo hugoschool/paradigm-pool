@@ -47,3 +47,8 @@ void Dean::timeCheck()
     }
     _isWorking = !_isWorking;
 }
+
+std::string Dean::getName()
+{
+    return _name;
+}

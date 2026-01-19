@@ -11,4 +11,5 @@ class Dean {
 
         void teachStudent(Student *student, std::string lesson);
         void timeCheck();
+        std::string getName();
 };

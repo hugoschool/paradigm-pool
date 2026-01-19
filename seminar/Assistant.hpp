@@ -13,4 +13,5 @@ class Assistant {
         std::string readDrink(std::string student_name);
         void helpStudent(Student *student);
         void timeCheck();
+        int getId();
 };
