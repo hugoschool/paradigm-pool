@@ -3,7 +3,7 @@
 #include <sstream>
 #include <string>
 
-#define PADDING 17
+#define PADDING 16
 
 void celsius_to_fahrenheit(double celsius)
 {
@@ -58,6 +58,7 @@ int main(void)
         if (i != 2)
             continue;
 
+        // TODO: use a stringstream with setprecision instead!!
         nb = std::stof(nb_str);
 
         std::cout.precision(3);
