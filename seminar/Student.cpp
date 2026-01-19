@@ -19,7 +19,9 @@ bool Student::learn(std::string text)
 
     if (_energy_points < 42) {
         value = false;
-        replaced.replace(text.find(to_be_replaced), to_be_replaced.size(), "shit");
+        while (replaced.find(to_be_replaced) != replaced.npos) {
+            replaced.replace(replaced.find(to_be_replaced), to_be_replaced.size(), "shit");
+        }
     } else {
         _energy_points = _energy_points - 42;
     }
