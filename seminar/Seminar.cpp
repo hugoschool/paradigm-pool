@@ -23,6 +23,8 @@ void Seminar::run()
 
     std::cout << "Teaching assistants: ";
     for (int i = 0; i < _assistants.size(); i++) {
+        if (!_assistants[i])
+            continue;
         std::cout << _assistants[i]->getId();
         if (i == (_assistants.size() - 1)) {
             std::cout << std::endl;
@@ -33,6 +35,8 @@ void Seminar::run()
 
     std::cout << "Students: ";
     for (int i = 0; i < _students.size(); i++) {
+        if (!_students[i])
+            continue;
         std::cout << _students[i]->getName();
         if (i == (_students.size() - 1)) {
             std::cout << std::endl;
@@ -43,6 +47,8 @@ void Seminar::run()
 
     _dean->timeCheck();
     for (Assistant *assistant : _assistants) {
+        if (!assistant)
+            continue;
         assistant->timeCheck();
     }
 
@@ -50,14 +56,21 @@ void Seminar::run()
     // uhh is this good enough?
     for (int i = 0; i < 5; i++) {
         for (Student *student : _students) {
+            if (!student)
+                continue;
             _dean->teachStudent(student, "I'm learning C++!");
             _assistants[current_assistant]->helpStudent(student);
-            current_assistant = (current_assistant + 1) % _assistants.size();
+
+            int next_assistant = (current_assistant + 1) % _assistants.size();
+            if (_assistants[next_assistant])
+                current_assistant = next_assistant;
         }
     }
 
     _dean->timeCheck();
     for (Assistant *assistant : _assistants) {
+        if (!assistant)
+            continue;
         assistant->timeCheck();
     }
 }
