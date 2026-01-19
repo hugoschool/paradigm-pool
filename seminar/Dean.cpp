@@ -15,10 +15,11 @@ Dean::~Dean()
 
 void Dean::teachStudent(Student *student, std::string lesson)
 {
-    if (!student->learn(lesson)) {
-        std::cout << "Dean " << _name << ": All work and no play makes " << student->getName() << " a dull student." << std::endl;
+    if (student->learn(lesson)) {
         return;
     }
+
+    std::cout << "Dean " << _name << ": All work and no play makes " << student->getName() << " a dull student." << std::endl;
 
     const std::string drinks[] = {
         "Cristaline",
