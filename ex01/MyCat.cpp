@@ -21,11 +21,14 @@ bool read_file(char *filename)
 
 int main(int argc, char **argv)
 {
+    std::string line;
     int return_value = 0;
 
     if (argc == 1) {
-        std::cerr << "MyCat: No arguments given" << std::endl;
-        return 84;
+        while (std::getline(std::cin, line)) {
+            std::cout << line << std::endl;
+        }
+        return 0;
     }
 
     for (int i = 1; i < argc; i++) {
