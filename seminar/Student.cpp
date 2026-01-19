@@ -55,3 +55,7 @@ void Student::drink(std::string drink)
     std::cout << "Student " << _name << ": " << text << std::endl;
 }
 
+std::string Student::getName()
+{
+    return _name;
+}

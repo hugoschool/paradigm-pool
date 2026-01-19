@@ -12,6 +12,7 @@ class Student {
 
         bool learn(std::string text);
         void drink(std::string drink);
+        std::string getName();
 
     private:
         void _add_energy_points(int amount);
