@@ -1,0 +1,3 @@
+-42 Celsius
+84.21 Fahrenheit
+    0.000      Celsius
