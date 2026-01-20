@@ -56,7 +56,9 @@ const Mondas::Cyberman::Inhibitor *Mondas::Human::getInhibitor() const
 
 void Mondas::Human::setInhibitor(Mondas::Cyberman::Inhibitor *inhibitor)
 {
-    _inhibitor = inhibitor;
+    if (_inhibitor == nullptr) {
+        _inhibitor = inhibitor;
+    }
 }
 
 // absolute cinema
