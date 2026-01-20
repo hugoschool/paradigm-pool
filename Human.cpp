@@ -1,7 +1,16 @@
 #include <iostream>
 #include "Human.hpp"
+#include "Cyberman.hpp"
 
-Mondas::Human::Human(std::string name, unsigned int iq) : _name(name), _iq(iq)
+// TODO: not sure about the repetition...
+Mondas::Human::Human(std::string name, Mondas::Cyberman::Inhibitor *inhibitor)
+    : _name(name), _iq(192), _inhibitor(inhibitor)
+{
+    std::cout << _name << ": I must save Mondas with my IQ of " << _iq << "." << std::endl;
+}
+
+Mondas::Human::Human(std::string name, unsigned int iq, Mondas::Cyberman::Inhibitor *inhibitor)
+    : _name(name), _iq(iq), _inhibitor(inhibitor)
 {
     std::cout << _name << ": I must save Mondas with my IQ of " << _iq << "." << std::endl;
 }
@@ -33,4 +42,19 @@ void Mondas::Human::setIq(const unsigned int iq)
 void Mondas::Human::think() const
 {
     std::cout << _name << ": Think, think, think..." << std::endl;
+}
+
+Mondas::Cyberman::Inhibitor *Mondas::Human::getInhibitor()
+{
+    return _inhibitor;
+}
+
+const Mondas::Cyberman::Inhibitor *Mondas::Human::getInhibitor() const
+{
+    return _inhibitor;
+}
+
+void Mondas::Human::setInhibitor(Mondas::Cyberman::Inhibitor *inhibitor)
+{
+    _inhibitor = inhibitor;
 }
