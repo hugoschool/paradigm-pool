@@ -60,3 +60,8 @@ void Mondas::Cyberleader::upgrade(Mondas::Cyberman::Inhibitor &inhibitor)
         inhibitor.set(true);
     }
 }
+
+std::string Mondas::Cyberleader::getLeet() const
+{
+    return _leeted;
+}
