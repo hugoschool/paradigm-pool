@@ -3,7 +3,7 @@
 #include "Cyberleader.hpp"
 #include "Cyberman.hpp"
 
-Mondas::Cyberfoundry::Cyberfoundry(unsigned int energy) : _energy(energy)
+Mondas::Cyberfoundry::Cyberfoundry(unsigned int &energy) : _energy(energy)
 {
     std::cout << "A new Cyberfoundry has opened." << std::endl;
 }

@@ -7,7 +7,7 @@
 namespace Mondas {
     class Cyberfoundry {
         public:
-            Cyberfoundry(unsigned int energy);
+            Cyberfoundry(unsigned int &energy);
             ~Cyberfoundry();
 
             Mondas::Cyberman *buildCyberman(Mondas::Human &);
@@ -15,6 +15,6 @@ namespace Mondas {
             void recycle(Mondas::Cyberman *&);
             void recycle(Mondas::Cyberleader *&);
         private:
-            unsigned int _energy;
+            unsigned int &_energy;
     };
 }
