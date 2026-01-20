@@ -1,0 +1,8 @@
+# Binaries
+*.a
+*.o
+*.out
+
+ex0?.cpp
+ex0?.txt
+main.cpp
