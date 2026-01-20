@@ -9,6 +9,7 @@ namespace Mondas {
             Cyberleader(Mondas::Human &human);
             ~Cyberleader();
 
+            Mondas::Human &getHuman();
             std::string getLeet() const;
             void upgrade(Mondas::Human &human);
             void upgrade(Mondas::Cyberman &cyberman);

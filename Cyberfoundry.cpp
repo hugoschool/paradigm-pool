@@ -24,6 +24,8 @@ Mondas::Cyberman *Mondas::Cyberfoundry::buildCyberman(Mondas::Human &human)
 
     _energy -= iq + 50;
     std::cout << "Building a new Cyberman from '" << human.getName() << "'." << std::endl;
+    human.setInhibitor(new Mondas::Cyberman::Inhibitor);
+    human.getInhibitor()->set(true);
     return new Mondas::Cyberman(human);
 }
 
@@ -38,6 +40,8 @@ Mondas::Cyberleader *Mondas::Cyberfoundry::buildCyberleader(Mondas::Human &human
 
     _energy -= (2 * iq) + 150;
     std::cout << "Building a new Cyberleader from '" << human.getName() << "'." << std::endl;
+    human.setInhibitor(new Mondas::Cyberman::Inhibitor);
+    human.getInhibitor()->set(true);
     return new Mondas::Cyberleader(human);
 }
 
@@ -49,6 +53,8 @@ void Mondas::Cyberfoundry::recycle(Mondas::Cyberman *&cyberman)
     }
     _energy += 50;
     std::cout << "Recycling Cyberman '" << cyberman->getHuman().l33tifier(cyberman->getHuman().getName()) << "'." << std::endl;
+    if (cyberman->getHuman().getInhibitor())
+        delete cyberman->getHuman().getInhibitor();
     delete cyberman;
     cyberman = nullptr;
 }
@@ -61,6 +67,8 @@ void Mondas::Cyberfoundry::recycle(Mondas::Cyberleader *&cyberleader)
     }
     _energy += 150;
     std::cout << "Recycling Cyberleader '" << cyberleader->getLeet() << "'." << std::endl;
+    if (cyberleader->getHuman().getInhibitor())
+        delete cyberleader->getHuman().getInhibitor();
     delete cyberleader;
     cyberleader = nullptr;
 }

@@ -65,3 +65,8 @@ std::string Mondas::Cyberleader::getLeet() const
 {
     return _leeted;
 }
+
+Mondas::Human &Mondas::Cyberleader::getHuman()
+{
+    return _human;
+}
