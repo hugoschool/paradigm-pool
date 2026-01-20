@@ -122,8 +122,6 @@ unsigned int Mondas::Cyberlegion::getIq() const
 {
     unsigned int iq = 0;
 
-    if (_leader)
-        iq += _leader->getHuman().getIq();
     for (size_t i = 0; i < _size; i++) {
         iq += _cybermen[i]->getIq();
     }
