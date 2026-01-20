@@ -51,7 +51,7 @@ bool Mondas::Cyberlegion::assimilate(Mondas::Human *human)
         _leader = _foundry.buildCyberleader(*human);
 
         if (!_leader) {
-            std::cout << "Cyberlegion #" << _id << ": '" << leeted << "' can't be assimilated. '" << leeted << "' will be deleted." << std::endl;
+            std::cout << "Cyberlegion #" << _id << ": '" << human->getName() << "' can't be assimilated. '" << human->getName() << "' will be deleted." << std::endl;
             delete human;
             return false;
         }
