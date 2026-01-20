@@ -30,8 +30,7 @@ void Mondas::Human::setIq(const unsigned int iq)
     std::cout << _name << ": My IQ is now " << _iq << "." << std::endl;
 }
 
-// TODO: perhaps replace uppercase needed when subject is corrected...
 void Mondas::Human::think() const
 {
-    std::cout << _name << ": think, think, think..." << std::endl;
+    std::cout << _name << ": Think, think, think..." << std::endl;
 }
