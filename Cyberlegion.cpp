@@ -120,6 +120,10 @@ unsigned int Mondas::Cyberlegion::getSize() const
 
 unsigned int Mondas::Cyberlegion::getIq() const
 {
-    // TODO:
-    return 0;
+    unsigned int iq = 0;
+
+    for (size_t i = 0; i < _size; i++) {
+        iq += _cybermen[i]->getIq();
+    }
+    return iq;
 }
