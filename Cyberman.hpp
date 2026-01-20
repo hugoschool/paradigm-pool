@@ -26,7 +26,6 @@ namespace Mondas {
         private:
             Mondas::Human &_human;
             std::string _leeted;
-            std::string l33tifier(std::string str);
     };
 }
 

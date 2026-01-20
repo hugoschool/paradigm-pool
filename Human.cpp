@@ -58,3 +58,60 @@ void Mondas::Human::setInhibitor(Mondas::Cyberman::Inhibitor *inhibitor)
 {
     _inhibitor = inhibitor;
 }
+
+// absolute cinema
+std::string Mondas::Human::l33tifier(std::string str)
+{
+    std::string leeted;
+
+    for (size_t i = 0; i < str.length(); i++) {
+        switch (str[i]) {
+            case 'a':
+            case 'A':
+                leeted += '4';
+                break;
+            case 'b':
+            case 'B':
+                leeted += '8';
+                break;
+            case 'e':
+            case 'E':
+                leeted += '3';
+                break;
+            case 'g':
+            case 'G':
+                leeted += '6';
+                break;
+            case 'i':
+            case 'I':
+            case 'l':
+            case 'L':
+                leeted += '1';
+                break;
+            case 'o':
+            case 'O':
+                leeted += '0';
+                break;
+            case 'r':
+            case 'R':
+                leeted += '2';
+                break;
+            case 's':
+            case 'S':
+                leeted += '5';
+                break;
+            case 't':
+            case 'T':
+            case 'y':
+            case 'Y':
+                leeted += '7';
+                break;
+            case ' ':
+                leeted += '_';
+                break;
+            default:
+                leeted += str[i];
+        }
+    }
+    return leeted;
+}

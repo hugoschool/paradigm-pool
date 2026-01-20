@@ -18,6 +18,7 @@ namespace Mondas {
             Mondas::Cyberman::Inhibitor *getInhibitor();
             const Mondas::Cyberman::Inhibitor* getInhibitor() const;
             void setInhibitor(Mondas::Cyberman::Inhibitor *inhibitor);
+            std::string l33tifier(std::string str);
         private:
             const std::string _name;
             unsigned int _iq;
