@@ -150,7 +150,7 @@ bool Droid::operator()(const std::string *task, size_t exp)
     if (!task)
         return false;
 
-    if (_energy < 10) {
+    if (_energy <= 10) {
         _energy = 0;
         setStatus(new std::string("Battery Low"));
         return false;
