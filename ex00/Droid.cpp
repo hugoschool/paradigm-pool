@@ -9,7 +9,7 @@ Droid::Droid()
     std::cout << "Droid '" << _id << "' Activated" << std::endl;
 }
 
-Droid::Droid(Droid &droid)
+Droid::Droid(const Droid &droid)
     : _id(droid.getId()), _energy(droid.getEnergy()),
         _attack(droid.getEnergy()), _toughness(droid.getToughness())
 {
@@ -119,7 +119,7 @@ Droid &Droid::operator=(const Droid &rhs)
     return *this;
 }
 
-bool Droid::operator==(const Droid &rhs)
+bool Droid::operator==(const Droid &rhs) const
 {
     if (_status == nullptr && rhs._status == nullptr) {
         return
@@ -143,7 +143,7 @@ bool Droid::operator==(const Droid &rhs)
         *_status == *rhs._status;
 }
 
-bool Droid::operator!=(const Droid &rhs)
+bool Droid::operator!=(const Droid &rhs) const
 {
     return !(*this == rhs);
 }

@@ -5,7 +5,7 @@
 class Droid {
     public:
         Droid();
-        Droid(Droid &droid);
+        Droid(const Droid &droid);
         Droid(std::string id);
         ~Droid();
 
@@ -27,8 +27,8 @@ class Droid {
         void setStatus(std::string *status);
 
         Droid &operator=(const Droid &rhs);
-        bool operator==(const Droid &rhs);
-        bool operator!=(const Droid &rhs);
+        bool operator==(const Droid &rhs) const;
+        bool operator!=(const Droid &rhs) const;
         void operator<<(size_t &energy);
     private:
         std::string _id;

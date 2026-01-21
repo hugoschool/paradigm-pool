@@ -3,7 +3,7 @@
 #include <iostream>
 #include <ostream>
 
-Droid::Droid(Droid &droid)
+Droid::Droid(const Droid &droid)
     : _id(droid.getId()), _energy(droid.getEnergy()),
         _attack(droid.getEnergy()), _toughness(droid.getToughness())
 {
@@ -120,7 +120,7 @@ Droid &Droid::operator=(const Droid &rhs)
     return *this;
 }
 
-bool Droid::operator==(const Droid &rhs)
+bool Droid::operator==(const Droid &rhs) const
 {
     if (_status == nullptr && rhs._status == nullptr)
         return true;
@@ -133,7 +133,7 @@ bool Droid::operator==(const Droid &rhs)
         return *_status == *rhs._status;
 }
 
-bool Droid::operator!=(const Droid &rhs)
+bool Droid::operator!=(const Droid &rhs) const
 {
     return !(*this == rhs);
 }
@@ -149,6 +149,11 @@ void Droid::operator<<(size_t &energy)
 }
 
 DroidMemory *Droid::getBattleData()
+{
+    return _battleData;
+}
+
+DroidMemory *Droid::getBattleData() const
 {
     return _battleData;
 }
