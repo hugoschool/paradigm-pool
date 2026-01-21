@@ -1,0 +1,8 @@
+# Binaries
+*.o
+*.out
+
+code_d06.cpp
+ex0?.cpp
+ex0?.txt
+main.cpp
