@@ -45,14 +45,19 @@ size_t Carrier::getSpeed() const
     return _speed;
 }
 
-Carrier &Carrier::operator<<(Droid *droid)
+void Carrier::_setDroid(size_t index, Droid *droid)
+{
+    _droids[index] = droid;
+}
+
+Carrier &Carrier::operator<<(Droid *&droid)
 {
     if (droid == nullptr)
         return *this;
 
     for (size_t i = 0; i < 5; i++) {
         if (_droids[i] == nullptr) {
-            _droids[i] = droid;
+            _setDroid(i, droid);
             droid = nullptr;
             _speed += 100;
             return *this;
@@ -75,11 +80,8 @@ Carrier &Carrier::operator<<(size_t &energy)
     return *this;
 }
 
-Carrier &Carrier::operator>>(Droid *droid)
+Carrier &Carrier::operator>>(Droid *&droid)
 {
-    if (droid == nullptr)
-        return *this;
-
     for (size_t i = 0; i < 5; i++) {
         if (_droids[i] == nullptr)
             continue;

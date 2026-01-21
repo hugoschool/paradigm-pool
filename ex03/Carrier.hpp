@@ -15,9 +15,9 @@ class Carrier {
         size_t getSpeed();
         size_t getSpeed() const;
 
-        Carrier &operator<<(Droid *droid);
+        Carrier &operator<<(Droid *&droid);
         Carrier &operator<<(size_t &energy);
-        Carrier &operator>>(Droid *droid);
+        Carrier &operator>>(Droid *&droid);
         Droid *&operator[](size_t i);
         Droid *operator[](size_t i) const;
         Carrier &operator()(int x, int y);
@@ -31,6 +31,7 @@ class Carrier {
         Droid *_droids[5];
 
         size_t _getDroidsSize();
+        void _setDroid(size_t index, Droid *droid);
 };
 
 std::ostream &operator<<(std::ostream &s, const Carrier &d);
