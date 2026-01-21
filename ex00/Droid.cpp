@@ -92,6 +92,9 @@ std::string *Droid::getStatus() const
 
 void Droid::setStatus(std::string *status)
 {
+    if (_status) {
+        delete _status;
+    }
     _status = status;
 }
 
