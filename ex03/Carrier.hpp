@@ -11,6 +11,8 @@ class Carrier {
 
         std::string getId() const;
         size_t getEnergy() const;
+        size_t getAttack() const;
+        size_t getToughness() const;
         void setEnergy(size_t energy);
         size_t getSpeed();
         size_t getSpeed() const;

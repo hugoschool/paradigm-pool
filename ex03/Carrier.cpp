@@ -34,6 +34,17 @@ void Carrier::setEnergy(size_t energy)
         _energy = 600;
 }
 
+size_t Carrier::getAttack() const
+{
+    return _attack;
+}
+
+size_t Carrier::getToughness() const
+{
+    return _toughness;
+}
+
+
 size_t Carrier::getSpeed()
 {
     ~(*this);
