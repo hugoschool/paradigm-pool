@@ -89,7 +89,7 @@ Droid *DroidFactory::operator>>(Droid *&droid)
     _iron -= 100;
     _silicon -= 50;
 
-    Droid *new_droid = new Droid();
+    Droid *new_droid = new Droid("");
     _setDroidExp(new_droid);
     droid = new_droid;
     return droid;

@@ -6,7 +6,7 @@
 class Droid {
     public:
         Droid(const Droid &droid);
-        Droid(std::string id = "");
+        Droid(std::string id);
         ~Droid();
 
         std::string getId();
