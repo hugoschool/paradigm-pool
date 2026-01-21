@@ -12,7 +12,11 @@ Droid::Droid(Droid &droid)
     } else {
         _status = new std::string("Standing by");
     }
-    _battleData = new DroidMemory();
+    if (droid.getBattleData()) {
+        _battleData = new DroidMemory(*droid.getBattleData());
+    } else {
+        _battleData = new DroidMemory();
+    }
     std::cout << "Droid '" << _id << "' Activated, Memory Dumped" << std::endl;
 }
 
