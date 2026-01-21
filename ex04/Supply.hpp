@@ -19,6 +19,7 @@ class Supply {
         Droid *const* getWrecks() const;
         Droid **getWrecks();
 
+        operator size_t() const;
         Droid *&operator*();
         bool operator==(const Supply &rhs) const;
         bool operator!=(const Supply &rhs) const;

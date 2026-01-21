@@ -82,6 +82,11 @@ Supply &Supply::operator!()
     return *this;
 }
 
+Supply::operator size_t() const
+{
+    return _amount;
+}
+
 std::ostream &operator<<(std::ostream &s, const Supply::Types &type)
 {
     switch (type) {
