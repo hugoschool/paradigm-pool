@@ -63,6 +63,8 @@ size_t Droid::getEnergy() const
 void Droid::setEnergy(size_t energy)
 {
     _energy = energy;
+    if (_energy > 100)
+        _energy = 100;
 }
 
 size_t Droid::getAttack()
@@ -140,9 +142,15 @@ bool Droid::operator!=(const Droid &rhs) const
 
 void Droid::operator<<(size_t &energy)
 {
-    _energy += energy;
-    if (_energy > 100)
-        _energy = 100;
+    size_t missing = 100 - _energy;
+
+    if (missing >= energy) {
+        _energy += missing;
+        energy = 0;
+    } else {
+        setEnergy(_energy + missing);
+        energy -= missing;
+    }
 }
 
 DroidMemory *Droid::getBattleData()
