@@ -7,7 +7,11 @@ Droid::Droid(Droid &droid)
     : _id(droid.getId()), _energy(droid.getEnergy()),
         _attack(droid.getEnergy()), _toughness(droid.getToughness())
 {
-    _status = new std::string(droid.getId());
+    if (droid.getStatus()) {
+        _status = new std::string(*droid.getStatus());
+    } else {
+        _status = new std::string("Standing by");
+    }
     _battleData = new DroidMemory();
     std::cout << "Droid '" << _id << "' Activated, Memory Dumped" << std::endl;
 }
