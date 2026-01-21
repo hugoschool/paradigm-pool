@@ -121,12 +121,26 @@ Droid &Droid::operator=(const Droid &rhs)
 
 bool Droid::operator==(const Droid &rhs)
 {
+    if (_status == nullptr && rhs._status == nullptr) {
+        return
+            _id == rhs._id &&
+            _energy == rhs._energy &&
+            _attack == rhs._attack &&
+            _toughness == rhs._toughness;
+    }
+
+    if (
+        (_status == nullptr && rhs._status != nullptr)
+        || (_status != nullptr && rhs._status == nullptr)
+    )
+        return false;
+
     return
         _id == rhs._id &&
         _energy == rhs._energy &&
         _attack == rhs._attack &&
         _toughness == rhs._toughness &&
-        _status == rhs._status;
+        *_status == *rhs._status;
 }
 
 bool Droid::operator!=(const Droid &rhs)

@@ -118,7 +118,15 @@ Droid &Droid::operator=(const Droid &rhs)
 
 bool Droid::operator==(const Droid &rhs)
 {
-    return _status == rhs._status;
+    if (_status == nullptr && rhs._status == nullptr)
+        return true;
+    else if (
+        (_status == nullptr && rhs._status != nullptr)
+        || (_status != nullptr && rhs._status == nullptr)
+    )
+        return false;
+    else
+        return *_status == *rhs._status;
 }
 
 bool Droid::operator!=(const Droid &rhs)
