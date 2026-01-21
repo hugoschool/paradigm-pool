@@ -1,0 +1,90 @@
+#include "DroidMemory.hpp"
+#include <cstdlib>
+#include <iostream>
+
+DroidMemory::DroidMemory() : _fingerprint(random()), _exp(0)
+{
+}
+
+DroidMemory::~DroidMemory()
+{
+}
+
+size_t DroidMemory::getFingerprint()
+{
+    return _fingerprint;
+}
+
+size_t DroidMemory::getFingerprint() const
+{
+    return _fingerprint;
+}
+
+void DroidMemory::setFingerprint(size_t fingerprint)
+{
+    _fingerprint = fingerprint;
+}
+
+size_t DroidMemory::getExp()
+{
+    return _exp;
+}
+
+size_t DroidMemory::getExp() const
+{
+    return _exp;
+}
+
+void DroidMemory::setExp(size_t exp)
+{
+    _exp = exp;
+}
+
+DroidMemory &DroidMemory::operator<<(const DroidMemory &rhs)
+{
+    setExp(_exp + rhs._exp);
+    setFingerprint(_fingerprint ^ rhs._fingerprint);
+    return *this;
+}
+
+DroidMemory &DroidMemory::operator>>(DroidMemory &rhs)
+{
+    rhs.setExp(rhs._exp + _exp);
+    rhs.setFingerprint(rhs._fingerprint ^ _fingerprint);
+    return *this;
+}
+
+DroidMemory &DroidMemory::operator+=(const DroidMemory &rhs)
+{
+    *this << rhs;
+    return *this;
+}
+
+DroidMemory &DroidMemory::operator+=(size_t nb)
+{
+    _exp += nb;
+    _fingerprint ^= nb;
+    return *this;
+}
+
+DroidMemory *DroidMemory::operator+(const DroidMemory &rhs)
+{
+    DroidMemory *mem = new DroidMemory();
+
+    *mem += rhs;
+    return mem;
+}
+
+DroidMemory *DroidMemory::operator+(size_t nb)
+{
+    DroidMemory *mem = new DroidMemory();
+
+    *mem += nb;
+    return mem;
+}
+
+std::ostream &operator<<(std::ostream &s, const DroidMemory &d)
+{
+    s << "DroidMemory '" << d.getFingerprint() << "', " << d.getExp();
+    return s;
+}
