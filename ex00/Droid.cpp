@@ -11,7 +11,7 @@ Droid::Droid()
 
 Droid::Droid(const Droid &droid)
     : _id(droid.getId()), _energy(droid.getEnergy()),
-        _attack(droid.getEnergy()), _toughness(droid.getToughness())
+        _attack(25), _toughness(15)
 {
     if (droid.getStatus()) {
         _status = new std::string(*droid.getStatus());
