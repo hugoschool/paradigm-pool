@@ -150,12 +150,9 @@ bool Droid::operator!=(const Droid &rhs) const
 
 void Droid::operator<<(size_t &energy)
 {
-    size_t missing = 100 - _energy;
-
-    if (energy >= missing) {
-        energy -= missing;
-        _energy += missing;
-    }
+    _energy += energy;
+    if (_energy > 100)
+        _energy = 100;
 }
 
 std::ostream &operator<<(std::ostream &s, const Droid &d)
