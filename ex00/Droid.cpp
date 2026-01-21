@@ -155,7 +155,7 @@ void Droid::operator<<(size_t &energy)
     size_t missing = 100 - _energy;
 
     if (missing >= energy) {
-        _energy += missing;
+        _energy += energy;
         energy = 0;
     } else {
         setEnergy(_energy + missing);
