@@ -27,6 +27,13 @@ size_t Carrier::getEnergy() const
     return _energy;
 }
 
+void Carrier::setEnergy(size_t energy)
+{
+    _energy = energy;
+    if (_energy > 600)
+        _energy = 600;
+}
+
 size_t Carrier::getSpeed()
 {
     ~(*this);
@@ -50,6 +57,20 @@ Carrier &Carrier::operator<<(Droid *droid)
             _speed += 100;
             return *this;
         }
+    }
+    return *this;
+}
+
+Carrier &Carrier::operator<<(size_t &energy)
+{
+    size_t missing = 600 - _energy;
+
+    if (missing >= energy) {
+        _energy += missing;
+        energy = 0;
+    } else {
+        setEnergy(_energy + missing);
+        energy -= missing;
     }
     return *this;
 }

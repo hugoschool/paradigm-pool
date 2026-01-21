@@ -11,10 +11,12 @@ class Carrier {
 
         std::string getId() const;
         size_t getEnergy() const;
+        void setEnergy(size_t energy);
         size_t getSpeed();
         size_t getSpeed() const;
 
         Carrier &operator<<(Droid *droid);
+        Carrier &operator<<(size_t &energy);
         Carrier &operator>>(Droid *droid);
         Droid *&operator[](size_t i);
         Droid *operator[](size_t i) const;
