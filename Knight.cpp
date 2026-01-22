@@ -21,7 +21,7 @@ int Knight::attack()
     if (!_checkPower(10))
         return 0;
 
-    _setPower(-10);
+    setPower(-10);
     std::cout << _name << " strikes with his sword." << std::endl;
     return 20;
 }
@@ -34,7 +34,7 @@ int Knight::special()
     if (!_checkPower(30))
         return 0;
 
-    _setPower(-30);
+    setPower(-30);
     std::cout << _name << " impales his enemy." << std::endl;
     return 50;
 }
@@ -44,6 +44,6 @@ void Knight::rest()
     if (!_checkHp())
         return;
 
-    _setPower(50);
+    setPower(50);
     std::cout << _name << " eats." << std::endl;
 }

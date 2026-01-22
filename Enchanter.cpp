@@ -33,7 +33,7 @@ int Enchanter::special()
     if (!_checkPower(50))
         return 0;
 
-    _setPower(-50);
+    setPower(-50);
     std::cout << _name << " casts a fireball." << std::endl;
     return 99;
 }
@@ -43,6 +43,6 @@ void Enchanter::rest()
     if (!_checkHp())
         return;
 
-    _setPower(100);
+    setPower(100);
     std::cout << _name << " meditates." << std::endl;
 }
