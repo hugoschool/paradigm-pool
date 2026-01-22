@@ -22,7 +22,7 @@ class Carrier {
         Carrier &operator>>(Droid *&droid);
         Droid *&operator[](size_t i);
         Droid *operator[](size_t i) const;
-        Carrier &operator()(int x, int y);
+        bool operator()(int x, int y);
         Carrier &operator~();
     private:
         std::string _id;

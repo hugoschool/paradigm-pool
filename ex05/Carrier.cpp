@@ -71,10 +71,10 @@ Carrier &Carrier::operator<<(Droid *&droid)
             _setDroid(i, droid);
             droid = nullptr;
             _speed += 100;
-            return *this;
+            break;
         }
     }
-    return *this;
+    return (~(*this));
 }
 
 Carrier &Carrier::operator<<(size_t &energy)
@@ -100,7 +100,7 @@ Carrier &Carrier::operator>>(Droid *&droid)
         _droids[i] = nullptr;
         break;
     }
-    return *this;
+    return (~(*this));
 }
 
 Droid *&Carrier::operator[](size_t i)
@@ -142,14 +142,16 @@ size_t Carrier::_getDroidsSize()
     return size;
 }
 
-Carrier &Carrier::operator()(int x, int y)
+bool Carrier::operator()(int x, int y)
 {
-    size_t energy_cost = (abs(x) + abs(y)) * (10 + (_getDroidsSize()));
+    size_t energy_cost = (std::abs(x) + std::abs(y)) * (10 + (_getDroidsSize()));
 
+    if (_speed == 0)
+        return false;
     if (energy_cost < _energy) {
         _energy -= energy_cost;
     }
-    return *this;
+    return true;
 }
 
 std::ostream &operator<<(std::ostream &s, const Carrier &d)
