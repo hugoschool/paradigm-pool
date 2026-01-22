@@ -33,6 +33,7 @@ int Enchanter::special()
     if (!_checkPower(50))
         return 0;
 
+    _setPower(-50);
     std::cout << _name << " casts a fireball." << std::endl;
     return 99;
 }

@@ -62,6 +62,7 @@ int Peasant::attack()
     if (!_checkPower(10))
         return 0;
 
+    _setPower(-10);
     std::cout << _name << " tosses a stone." << std::endl;
     return 5;
 }
