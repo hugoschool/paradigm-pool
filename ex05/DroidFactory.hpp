@@ -8,6 +8,7 @@
 class DroidFactory {
     public:
         DroidFactory(size_t ratio = 2);
+        DroidFactory(const DroidFactory &factory);
         ~DroidFactory();
 
         size_t getIron() const;
@@ -18,9 +19,9 @@ class DroidFactory {
         DroidFactory &operator<<(Supply &supply);
         Droid *operator>>(Droid *&droid);
         DroidFactory &operator++();
-        DroidFactory &operator++(int x);
+        DroidFactory operator++(int);
         DroidFactory &operator--();
-        DroidFactory &operator--(int x);
+        DroidFactory operator--(int);
     private:
         size_t _ratio;
         size_t _iron;

@@ -6,6 +6,11 @@ DroidFactory::DroidFactory(size_t ratio)
 {
 }
 
+DroidFactory::DroidFactory(const DroidFactory &factory)
+    : _ratio(factory._ratio), _iron(factory._iron), _silicon(factory._silicon), _exp(factory._exp)
+{
+}
+
 DroidFactory::~DroidFactory()
 {
 }
@@ -107,10 +112,11 @@ DroidFactory &DroidFactory::operator++()
     return *this;
 }
 
-DroidFactory &DroidFactory::operator++(int x)
+DroidFactory DroidFactory::operator++(int)
 {
-    _ratio += x;
-    return *this;
+    DroidFactory temp(*this);
+    _ratio++;
+    return temp;
 }
 
 // TODO: potentially adding guards here would be interesting I think, you never know
@@ -121,10 +127,11 @@ DroidFactory &DroidFactory::operator--()
     return *this;
 }
 
-DroidFactory &DroidFactory::operator--(int x)
+DroidFactory DroidFactory::operator--(int)
 {
-    _ratio -= x;
-    return *this;
+    DroidFactory temp(*this);
+    _ratio--;
+    return temp;
 }
 
 
