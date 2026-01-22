@@ -3,7 +3,7 @@
 #include "Priest.hpp"
 
 Priest::Priest(const std::string &name, int power)
-    : Enchanter(name, power)
+    : Peasant(name, power), Enchanter(name, power)
 {
     std::cout << _name << " enters in the order." << std::endl;
 }
