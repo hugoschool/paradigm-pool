@@ -124,6 +124,10 @@ Droid &Droid::operator=(const Droid &rhs)
         _status = nullptr;
     }
 
+    if (rhs._battleData) {
+        _battleData = rhs.getBattleData();
+    }
+
     return *this;
 }
 

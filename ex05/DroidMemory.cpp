@@ -10,6 +10,11 @@ DroidMemory::DroidMemory(const DroidMemory &mem) : _fingerprint(mem._fingerprint
 {
 }
 
+DroidMemory::DroidMemory(const DroidMemory *mem)
+    : _fingerprint(mem->_fingerprint), _exp(mem->_exp)
+{
+}
+
 DroidMemory::~DroidMemory()
 {
 }

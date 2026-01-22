@@ -7,6 +7,7 @@ class DroidMemory {
     public:
         DroidMemory();
         DroidMemory(const DroidMemory &mem);
+        DroidMemory(const DroidMemory *mem);
         ~DroidMemory();
 
         size_t getFingerprint();
