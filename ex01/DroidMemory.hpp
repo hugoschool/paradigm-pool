@@ -24,8 +24,8 @@ class DroidMemory {
         DroidMemory &operator+=(const DroidMemory &rhs);
         DroidMemory &operator+=(size_t nb);
 
-        DroidMemory *operator+(const DroidMemory &rhs);
-        DroidMemory *operator+(size_t nb);
+        DroidMemory &operator+(const DroidMemory &rhs) const;
+        DroidMemory &operator+(size_t nb) const;
     private:
         size_t _fingerprint;
         size_t _exp;

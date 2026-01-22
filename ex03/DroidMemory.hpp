@@ -27,8 +27,8 @@ class DroidMemory {
         DroidMemory &operator+=(const DroidMemory &rhs);
         DroidMemory &operator+=(size_t nb);
 
-        DroidMemory *operator+(const DroidMemory &rhs);
-        DroidMemory *operator+(size_t nb);
+        DroidMemory &operator+(const DroidMemory &rhs) const;
+        DroidMemory &operator+(size_t nb) const;
 
         bool operator==(const DroidMemory &rhs) const;
         bool operator!=(const DroidMemory &rhs) const;

@@ -92,20 +92,20 @@ DroidMemory &DroidMemory::operator+=(size_t nb)
     return *this;
 }
 
-DroidMemory *DroidMemory::operator+(const DroidMemory &rhs)
+DroidMemory &DroidMemory::operator+(const DroidMemory &rhs) const
 {
     DroidMemory *mem = new DroidMemory();
 
     *mem += rhs;
-    return mem;
+    return *mem;
 }
 
-DroidMemory *DroidMemory::operator+(size_t nb)
+DroidMemory &DroidMemory::operator+(size_t nb) const
 {
     DroidMemory *mem = new DroidMemory();
 
     *mem += nb;
-    return mem;
+    return *mem;
 }
 
 bool DroidMemory::operator==(const DroidMemory &rhs) const

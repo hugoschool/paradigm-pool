@@ -35,17 +35,17 @@ Droid::~Droid()
     std::cout << "Droid '" << _id << "' Destroyed" << std::endl;
 }
 
-std::string Droid::getId()
+std::string &Droid::getId()
 {
     return _id;
 }
 
-std::string Droid::getId() const
+std::string const &Droid::getId() const
 {
     return _id;
 }
 
-void Droid::setId(std::string id)
+void Droid::setId(std::string const &id)
 {
     _id = id;
 }

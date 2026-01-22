@@ -9,9 +9,9 @@ class Droid {
         Droid(std::string id);
         ~Droid();
 
-        std::string getId();
-        std::string getId() const;
-        void setId(std::string id);
+        std::string &getId();
+        std::string const &getId() const;
+        void setId(std::string const &id);
 
         size_t getEnergy();
         size_t getEnergy() const;
