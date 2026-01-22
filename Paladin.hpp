@@ -6,7 +6,7 @@
 class Paladin : public Knight, public Priest {
     public:
         Paladin(const std::string &name, int power);
-        ~Paladin();
+        ~Paladin() override;
 
         int attack() override;
         int special() override;

@@ -1,19 +1,21 @@
 #pragma once
 
+#include "ICharacter.hpp"
 #include <string>
 
-class Peasant {
+class Peasant : virtual public ICharacter {
     public:
         Peasant(const std::string &name, int power);
-        ~Peasant();
-        const std::string &getName() const;
-        int getPower() const;
-        int getHp() const;
+        ~Peasant() override;
 
-        virtual int attack();
-        virtual int special();
-        virtual void rest();
-        void damage(int damage);
+        const std::string &getName() const override;
+        int getPower() const override;
+        int getHp() const override;
+
+        int attack() override;
+        int special() override;
+        void rest() override;
+        void damage(int damage) override;
     protected:
         void _setPower(int power);
 

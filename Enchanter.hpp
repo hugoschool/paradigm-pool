@@ -5,7 +5,7 @@
 class Enchanter : virtual public Peasant {
     public:
         Enchanter(const std::string &name, int power);
-        ~Enchanter();
+        ~Enchanter() override;
 
         int attack() override;
         int special() override;
