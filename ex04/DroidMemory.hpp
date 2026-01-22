@@ -7,7 +7,6 @@ class DroidMemory {
     public:
         DroidMemory();
         DroidMemory(const DroidMemory &mem);
-        DroidMemory(const DroidMemory *mem);
         ~DroidMemory();
 
         size_t getFingerprint();
@@ -27,8 +26,11 @@ class DroidMemory {
         DroidMemory &operator+=(const DroidMemory &rhs);
         DroidMemory &operator+=(size_t nb);
 
-        DroidMemory &operator+(const DroidMemory &rhs) const;
-        DroidMemory &operator+(size_t nb) const;
+        DroidMemory *operator+(const DroidMemory &rhs);
+        DroidMemory *operator+(size_t nb);
+
+        DroidMemory &operator=(DroidMemory &rhs);
+        DroidMemory &operator=(DroidMemory *rhs);
 
         bool operator==(const DroidMemory &rhs) const;
         bool operator!=(const DroidMemory &rhs) const;
