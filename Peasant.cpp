@@ -22,7 +22,7 @@ int Peasant::getPower() const
     return _power;
 }
 
-void Peasant::_setPower(int power)
+void Peasant::setPower(int power)
 {
     _power += power;
     if (_power < 0)
@@ -34,6 +34,15 @@ void Peasant::_setPower(int power)
 int Peasant::getHp() const
 {
     return _hp;
+}
+
+void Peasant::setHp(int hp)
+{
+    _hp += hp;
+    if (_hp < 0)
+        _hp = 0;
+    if (_hp > 100)
+        _hp = 100;
 }
 
 bool Peasant::_checkHp() const
@@ -62,7 +71,7 @@ int Peasant::attack()
     if (!_checkPower(10))
         return 0;
 
-    _setPower(-10);
+    setPower(-10);
     std::cout << _name << " tosses a stone." << std::endl;
     return 5;
 }
@@ -81,8 +90,39 @@ void Peasant::rest()
     if (!_checkHp())
         return;
 
-    _setPower(30);
+    setPower(30);
     std::cout << _name << " takes a nap." << std::endl;
+}
+
+void Peasant::drink(const IPotion& potion)
+{
+    switch (potion.getType()) {
+        case IPotion::Health:
+            setHp(potion.getAmount());
+            break;
+        case IPotion::Power:
+            setPower(potion.getAmount());
+            break;
+    }
+    std::cout << _name << " drinks a mysterious potion." << std::endl;
+}
+
+void Peasant::drink(const HealthPotion& potion)
+{
+    setHp(potion.getAmount());
+    std::cout << _name << " feels rejuvenated." << std::endl;
+}
+
+void Peasant::drink(const PowerPotion& potion)
+{
+    setPower(potion.getAmount());
+    std::cout << _name << "'s power is restored." << std::endl;
+}
+
+void Peasant::drink(const PoisonPotion& potion)
+{
+    setHp(potion.getAmount());
+    std::cout << _name << " has been poisoned." << std::endl;
 }
 
 void Peasant::damage(int damage)
