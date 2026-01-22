@@ -17,9 +17,9 @@ int main(void)
     peasant.attack();
     peasant.damage(21);
     peasant.damage(42);
-    peasant.damage(100); // unsure
-    peasant.damage(100); // unsure
-    peasant.damage(100); // unsure
-    peasant.damage(100); // unsure
+    peasant.damage(84);
+    peasant.attack();
+    peasant.special();
+    peasant.rest();
     return 0;
 }
