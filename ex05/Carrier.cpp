@@ -150,8 +150,10 @@ bool Carrier::operator()(int x, int y)
         return false;
     if (energy_cost < _energy) {
         _energy -= energy_cost;
+        return true;
+    } else {
+        return false;
     }
-    return true;
 }
 
 std::ostream &operator<<(std::ostream &s, const Carrier &d)
