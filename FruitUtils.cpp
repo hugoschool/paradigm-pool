@@ -4,10 +4,9 @@
 #include "FruitBox.hpp"
 #include "IFruit.hpp"
 #include "Lemon.hpp"
+#include <algorithm>
 #include <cmath>
 #include <vector>
-
-#include <iostream>
 
 void FruitUtils::sort(FruitBox &unsorted, FruitBox &lemon, FruitBox &citrus, FruitBox &berry)
 {
@@ -25,39 +24,14 @@ void FruitUtils::sort(FruitBox &unsorted, FruitBox &lemon, FruitBox &citrus, Fru
         }
     }
 
-    for (unsigned int i = 0; i < temp.size(); i++) {
-        IFruit *fruit = temp.back();
-        temp.pop_back();
-        unsorted.pushFruit(fruit);
+    std::reverse(temp.begin(), temp.end());
+
+    std::vector<IFruit*>::iterator it = temp.begin();
+    for (; it != temp.end();) {
+        unsorted.pushFruit(*it);
+        it = temp.erase(it);
     }
 }
-
-// FruitBox **FruitUtils::pack(IFruit **fruits, unsigned int boxSize)
-// {
-//     unsigned int fruitsSize = 0;
-
-//     for (; fruits[fruitsSize] != nullptr; fruitsSize++);
-
-//     unsigned int boxesAmount = std::ceil(fruitsSize / boxSize);
-//     FruitBox **boxes = new FruitBox *[boxesAmount + 2];
-
-//     for (unsigned int i = 0; i < boxesAmount + 1; i++) {
-//         boxes[i] = new FruitBox(boxSize);
-//     }
-//     boxes[boxesAmount + 1] = nullptr;
-
-//     unsigned int fruitIndex = 0;
-
-//     for (unsigned int i = 0; i < boxesAmount + 1; i++) {
-//         for (unsigned int j = 0; j < boxSize; j++) {
-//             boxes[i]->pushFruit(fruits[fruitIndex]);
-//             fruitIndex++;
-//             if (fruitIndex >= fruitsSize)
-//                 break;
-//         }
-//     }
-//     return boxes;
-// }
 
 FruitBox **FruitUtils::pack(IFruit **fruits, unsigned int boxSize)
 {
