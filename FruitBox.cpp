@@ -13,7 +13,9 @@ FruitBox::~FruitBox()
 {
     for (unsigned int i = 0; i < _size; i++) {
         IFruit *fruit = popFruit();
-        delete fruit;
+
+        if (fruit)
+            delete fruit;
     }
 }
 
