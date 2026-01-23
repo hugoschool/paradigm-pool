@@ -6,6 +6,8 @@ class IFruit {
     public:
         virtual ~IFruit() = default;
 
+        virtual IFruit *clone() const = 0;
+
         virtual unsigned int getVitamins() const = 0;
         virtual std::string getName() const = 0;
         virtual bool isPeeled() const = 0;

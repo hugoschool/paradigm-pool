@@ -10,3 +10,8 @@ Raspberry::Raspberry() : ABerry()
 Raspberry::~Raspberry()
 {
 }
+
+IFruit *Raspberry::clone() const
+{
+    return new Raspberry();
+}

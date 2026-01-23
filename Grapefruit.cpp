@@ -1,5 +1,6 @@
 #include "Grapefruit.hpp"
 #include "ACitrus.hpp"
+#include "IFruit.hpp"
 
 Grapefruit::Grapefruit() : ACitrus()
 {
@@ -9,4 +10,9 @@ Grapefruit::Grapefruit() : ACitrus()
 
 Grapefruit::~Grapefruit()
 {
+}
+
+IFruit *Grapefruit::clone() const
+{
+    return new Grapefruit();
 }

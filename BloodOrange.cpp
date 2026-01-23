@@ -9,3 +9,8 @@ BloodOrange::BloodOrange() : Orange()
 BloodOrange::~BloodOrange()
 {
 }
+
+IFruit *BloodOrange::clone() const
+{
+    return new BloodOrange();
+}

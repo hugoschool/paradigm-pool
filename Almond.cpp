@@ -10,3 +10,8 @@ Almond::Almond() : ANut()
 Almond::~Almond()
 {
 }
+
+IFruit *Almond::clone() const
+{
+    return new Almond();
+}

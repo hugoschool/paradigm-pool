@@ -6,4 +6,7 @@ class Raspberry : public ABerry {
     public:
         Raspberry();
         ~Raspberry() override;
+
+        IFruit *clone() const override;
+
 };

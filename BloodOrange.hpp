@@ -6,4 +6,6 @@ class BloodOrange : public Orange {
     public:
         BloodOrange();
         ~BloodOrange() override;
+        IFruit *clone() const override;
+
 };

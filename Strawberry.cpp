@@ -10,3 +10,8 @@ Strawberry::Strawberry() : ABerry()
 Strawberry::~Strawberry()
 {
 }
+
+IFruit *Strawberry::clone() const
+{
+    return new Strawberry();
+}

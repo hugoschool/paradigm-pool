@@ -10,3 +10,8 @@ Coconut::Coconut() : ANut()
 Coconut::~Coconut()
 {
 }
+
+IFruit *Coconut::clone() const
+{
+    return new Coconut();
+}

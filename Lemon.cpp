@@ -10,3 +10,8 @@ Lemon::Lemon() : ACitrus()
 Lemon::~Lemon()
 {
 }
+
+IFruit *Lemon::clone() const
+{
+    return new Lemon();
+}
