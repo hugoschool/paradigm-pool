@@ -4,7 +4,6 @@
 #include "FruitBox.hpp"
 #include "IFruit.hpp"
 #include "Lemon.hpp"
-#include <algorithm>
 #include <cmath>
 #include <vector>
 
@@ -14,17 +13,18 @@ void FruitUtils::sort(FruitBox &unsorted, FruitBox &lemon, FruitBox &citrus, Fru
 
     for (IFruit *fruit = unsorted.popFruit(); fruit != nullptr; fruit = unsorted.popFruit()) {
         if (dynamic_cast<Lemon *>(fruit)) {
-            lemon.pushFruit(fruit);
+            if (!lemon.pushFruit(fruit))
+                temp.push_back(fruit);
         } else if (dynamic_cast<ACitrus *>(fruit)) {
-            citrus.pushFruit(fruit);
+            if (!citrus.pushFruit(fruit))
+                temp.push_back(fruit);
         } else if (dynamic_cast<ABerry *>(fruit)) {
-            berry.pushFruit(fruit);
+            if (!berry.pushFruit(fruit))
+                temp.push_back(fruit);
         } else {
             temp.push_back(fruit);
         }
     }
-
-    std::reverse(temp.begin(), temp.end());
 
     std::vector<IFruit*>::iterator it = temp.begin();
     for (; it != temp.end();) {
