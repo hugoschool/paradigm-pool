@@ -33,6 +33,10 @@ bool FruitBox::pushFruit(IFruit *fruit)
         return false;
     }
 
+    if (std::find(_box.begin(), _box.end(), fruit) != _box.end()) {
+        return false;
+    }
+
     _box.push_back(fruit);
     return true;
 }
