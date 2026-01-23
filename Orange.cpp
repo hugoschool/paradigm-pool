@@ -1,10 +1,10 @@
 #include "Orange.hpp"
+#include "ACitrus.hpp"
 
-Orange::Orange()
+Orange::Orange() : ACitrus()
 {
     _name = "orange";
     _vitamins = 7;
-    _peeled = false;
 }
 
 Orange::~Orange()

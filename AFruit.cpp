@@ -1,4 +1,13 @@
 #include "AFruit.hpp"
+#include "IFruit.hpp"
+
+AFruit::AFruit() : IFruit(), _vitamins(0), _peeled(false)
+{
+}
+
+AFruit::~AFruit()
+{
+}
 
 unsigned int AFruit::getVitamins() const
 {

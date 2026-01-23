@@ -4,5 +4,6 @@
 
 class ANut : public AFruit {
     public:
-        virtual ~ANut() = default;
+        ANut();
+        ~ANut() = 0;
 };

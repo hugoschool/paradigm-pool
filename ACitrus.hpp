@@ -4,6 +4,7 @@
 
 class ACitrus : public AFruit {
     public:
-        virtual ~ACitrus() = default;
+        ACitrus();
+        ~ACitrus() = 0;
 };
 

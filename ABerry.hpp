@@ -4,6 +4,7 @@
 
 class ABerry : public AFruit {
     public:
-        virtual ~ABerry() = default;
+        ABerry();
+        ~ABerry() = 0;
         bool isPeeled() const override;
 };

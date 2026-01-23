@@ -4,7 +4,8 @@
 
 class AFruit : public IFruit {
     public:
-        virtual ~AFruit() = default;
+        AFruit();
+        ~AFruit() = 0;
 
         unsigned int getVitamins() const override;
         std::string getName() const override;

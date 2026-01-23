@@ -1,10 +1,10 @@
 #include "Strawberry.hpp"
+#include "ABerry.hpp"
 
-Strawberry::Strawberry()
+Strawberry::Strawberry() : ABerry()
 {
     _name = "strawberry";
     _vitamins = 6;
-    _peeled = true;
 }
 
 Strawberry::~Strawberry()

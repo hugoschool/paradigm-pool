@@ -1,10 +1,10 @@
 #include "Lemon.hpp"
+#include "ACitrus.hpp"
 
-Lemon::Lemon()
+Lemon::Lemon() : ACitrus()
 {
     _name = "lemon";
     _vitamins = 4;
-    _peeled = false;
 }
 
 Lemon::~Lemon()
