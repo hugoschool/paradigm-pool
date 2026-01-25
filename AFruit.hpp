@@ -12,7 +12,7 @@ class AFruit : public IFruit {
         bool isPeeled() const override;
         void peel() override;
     protected:
+        bool _peeled;
         unsigned int _vitamins;
         std::string _name;
-        bool _peeled;
 };

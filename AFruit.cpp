@@ -1,7 +1,7 @@
 #include "AFruit.hpp"
 #include "IFruit.hpp"
 
-AFruit::AFruit() : IFruit(), _vitamins(0), _peeled(false)
+AFruit::AFruit() : IFruit(), _peeled(false), _vitamins(0)
 {
 }
 
