@@ -23,6 +23,8 @@ unsigned int FruitMixer::mixFruits(FruitBox &box) const
     unsigned int fruits = box.nbFruits();
     for (unsigned int i = 0; i < fruits; i++) {
         IFruit *fruit = box.popFruit();
+        if (fruit == nullptr)
+            continue;
         if (fruit->isPeeled()) {
             vitamins += (*_blade)(*fruit);
         } else {
