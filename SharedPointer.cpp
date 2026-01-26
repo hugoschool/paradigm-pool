@@ -1,6 +1,5 @@
 #include "SharedPointer.hpp"
 #include <utility>
-#include <iostream>
 
 SharedPointer::SharedPointer() : _ptr(nullptr), _sharedAmount(new unsigned int(0))
 {
@@ -36,6 +35,10 @@ void SharedPointer::_decreaseCount()
 
 void SharedPointer::reset()
 {
+    if (*_sharedAmount <= 1 && _ptr != nullptr) {
+        delete _ptr;
+        delete _sharedAmount;
+    }
     _ptr = nullptr;
     _sharedAmount = new unsigned int(0);
 }
