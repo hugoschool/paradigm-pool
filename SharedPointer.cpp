@@ -26,28 +26,14 @@ SharedPointer::~SharedPointer()
     }
 }
 
-void SharedPointer::_decreaseCount()
-{
-    if (*_sharedAmount > 0) {
-        (*_sharedAmount)--;
-    }
-}
-
 void SharedPointer::reset()
 {
-    if (*_sharedAmount <= 1 && _ptr != nullptr) {
-        delete _ptr;
-        delete _sharedAmount;
-    }
-    _ptr = nullptr;
-    _sharedAmount = new unsigned int(0);
+    SharedPointer().swap(*this);
 }
 
 void SharedPointer::reset(IObject *ptr)
 {
-    _decreaseCount();
-    _sharedAmount = new unsigned int(1);
-    _ptr = ptr;
+    SharedPointer(ptr).swap(*this);
 }
 
 void SharedPointer::swap(SharedPointer &unique)

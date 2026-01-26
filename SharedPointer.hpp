@@ -23,6 +23,4 @@ class SharedPointer {
     private:
         IObject *_ptr;
         unsigned int *_sharedAmount;
-
-        void _decreaseCount();
 };
