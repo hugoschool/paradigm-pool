@@ -31,6 +31,33 @@ class List {
         void clear();
         void forEach(void (*function)(IObject *));
 
+        class Iterator {
+            public:
+                Iterator(const List &, std::size_t = 0);
+                Iterator(const Iterator &);
+                ~Iterator();
+
+                std::size_t get() const;
+
+                IObject* operator*() const;
+                Iterator& operator++();
+
+                bool operator==(const Iterator& it) const;
+                bool operator!=(const Iterator& it) const;
+
+                class OutOfRangeException : public std::exception {};
+
+            private:
+                const List &_list;
+                std::size_t _index;
+        };
+
+        Iterator begin() const;
+        Iterator end() const;
+        Iterator erase(Iterator it);
+        Iterator insert(Iterator it, IObject* obj);
+
+        class InvalidIteratorException : public std::exception {};
         class InvalidOperationException : public std::exception {};
 
     private:

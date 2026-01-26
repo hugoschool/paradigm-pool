@@ -1,6 +1,7 @@
 #include "List.hpp"
 #include "IObject.hpp"
 #include <algorithm>
+#include <cstddef>
 
 List::List() : _vector()
 {
@@ -96,4 +97,82 @@ void List::forEach(void (*function)(IObject *))
     for (IObject *obj : _vector) {
         function(obj);
     }
+}
+
+List::Iterator::Iterator(const List &list, std::size_t index) : _list(list), _index(index)
+{
+}
+
+List::Iterator::Iterator(const List::Iterator &rhs) : _list(rhs._list), _index(rhs._index)
+{
+}
+
+List::Iterator::~Iterator()
+{
+}
+
+std::size_t List::Iterator::get() const
+{
+    return _index;
+}
+
+IObject* List::Iterator::operator*() const
+{
+    if (_index > _list.size())
+        throw List::Iterator::OutOfRangeException();
+    return _list._vector[_index];
+}
+
+List::Iterator& List::Iterator::operator++()
+{
+    if (_index + 1 > _list.size())
+        throw List::Iterator::OutOfRangeException();
+    _index++;
+    return *this;
+}
+
+bool List::Iterator::operator==(const Iterator& it) const
+{
+    return _index == it._index && &_list == &it._list;
+}
+
+bool List::Iterator::operator!=(const Iterator& it) const
+{
+    return !(*this == it);
+}
+
+List::Iterator List::begin() const
+{
+    return List::Iterator(*this);
+}
+
+List::Iterator List::end() const
+{
+    return List::Iterator(*this, size());
+}
+
+List::Iterator List::erase(List::Iterator it)
+{
+    if (it != List::Iterator(*this, it.get()))
+        throw List::InvalidIteratorException();
+
+    if (std::find(_vector.begin(), _vector.end(), *it) != _vector.end()) {
+        delete *std::find(_vector.begin(), _vector.end(), *it);
+        _vector.erase(std::find(_vector.begin(), _vector.end(), *it));
+    }
+    return it;
+}
+
+List::Iterator List::insert(List::Iterator it, IObject* obj)
+{
+    // TODO: Probably a better way to do this?
+    if (it != List::Iterator(*this, it.get()))
+        throw List::InvalidIteratorException();
+
+    if (it == end()) {
+        _vector.push_back(obj);
+    } else {
+        _vector.insert(std::find(_vector.begin(), _vector.end(), *it), obj);
+    }
+    return it;
 }
