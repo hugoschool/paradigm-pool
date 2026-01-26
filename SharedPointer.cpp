@@ -47,9 +47,13 @@ void SharedPointer::reset(IObject *ptr)
 
 void SharedPointer::swap(SharedPointer &unique)
 {
-    _decreaseCount();
-    _sharedAmount = unique._sharedAmount;
+    IObject *tempPtr = _ptr;
+    unsigned int *tempAmount = _sharedAmount;
+
     _ptr = unique._ptr;
+    _sharedAmount = unique._sharedAmount;
+    unique._ptr = tempPtr;
+    unique._sharedAmount = tempAmount;
 }
 
 IObject &SharedPointer::operator*()

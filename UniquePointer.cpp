@@ -34,10 +34,10 @@ void UniquePointer::reset(IObject *ptr)
 
 void UniquePointer::swap(UniquePointer &unique)
 {
-    if (_ptr) {
-        delete _ptr;
-    }
+    IObject *temp = _ptr;
+
     _ptr = unique._ptr;
+    unique._ptr = temp;
 }
 
 IObject &UniquePointer::operator*()
