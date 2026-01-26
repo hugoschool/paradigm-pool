@@ -7,6 +7,7 @@ class DirectoryLister : public IDirectoryLister {
     public:
         DirectoryLister();
         DirectoryLister(const std::string &, bool);
+        // TODO: remove copy, move & assignment
         ~DirectoryLister();
 
         bool open(const std::string &path, bool hidden) override;
