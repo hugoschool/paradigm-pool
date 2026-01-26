@@ -1,4 +1,6 @@
 #include "SharedPointer.hpp"
+#include <utility>
+#include <iostream>
 
 SharedPointer::SharedPointer() : _ptr(nullptr), _sharedAmount(new unsigned int(0))
 {
@@ -47,13 +49,8 @@ void SharedPointer::reset(IObject *ptr)
 
 void SharedPointer::swap(SharedPointer &unique)
 {
-    IObject *tempPtr = _ptr;
-    unsigned int *tempAmount = _sharedAmount;
-
-    _ptr = unique._ptr;
-    _sharedAmount = unique._sharedAmount;
-    unique._ptr = tempPtr;
-    unique._sharedAmount = tempAmount;
+    std::swap(_ptr, unique._ptr);
+    std::swap(_sharedAmount, unique._sharedAmount);
 }
 
 IObject &SharedPointer::operator*()
@@ -68,18 +65,20 @@ IObject *SharedPointer::operator->()
 
 SharedPointer &SharedPointer::operator=(IObject *ptr)
 {
-    if (*_sharedAmount == 1 && _ptr != nullptr)
+    if (_ptr != nullptr) {
         delete _ptr;
+    }
     _ptr = ptr;
+    *_sharedAmount = 1;
     return *this;
 }
 
 SharedPointer &SharedPointer::operator=(const SharedPointer &rhs)
 {
-    if (*_sharedAmount >= 1)
-        _decreaseCount();
-    else
-        delete _sharedAmount;
+    if (_ptr != nullptr) {
+        delete _ptr;
+    }
+    delete _sharedAmount;
 
     _ptr = rhs._ptr;
     _sharedAmount = rhs._sharedAmount;

@@ -1,5 +1,6 @@
 #include "UniquePointer.hpp"
 #include "IObject.hpp"
+#include <utility>
 
 UniquePointer::UniquePointer() : _ptr(nullptr)
 {
@@ -34,10 +35,7 @@ void UniquePointer::reset(IObject *ptr)
 
 void UniquePointer::swap(UniquePointer &unique)
 {
-    IObject *temp = _ptr;
-
-    _ptr = unique._ptr;
-    unique._ptr = temp;
+    std::swap(_ptr, unique._ptr);
 }
 
 IObject &UniquePointer::operator*()
