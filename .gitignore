@@ -1,0 +1,8 @@
+# Binaries
+*.o
+*.out
+
+ex0?.cpp
+ex0?.txt
+code_d09.cpp
+ex00_test
