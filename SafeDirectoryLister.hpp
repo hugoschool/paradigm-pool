@@ -7,8 +7,11 @@ class SafeDirectoryLister : public IDirectoryLister {
     public:
         SafeDirectoryLister();
         SafeDirectoryLister(const std::string &, bool);
-        // TODO: remove copy, move & assignment
+        SafeDirectoryLister(const SafeDirectoryLister &) = delete;
+        SafeDirectoryLister(SafeDirectoryLister &&) = delete;
         ~SafeDirectoryLister();
+
+        SafeDirectoryLister &operator=(const SafeDirectoryLister &) = delete;
 
         bool open(const std::string &path, bool hidden) override;
         std::string get() override;
