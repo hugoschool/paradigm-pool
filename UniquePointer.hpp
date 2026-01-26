@@ -14,7 +14,7 @@ class UniquePointer {
 
         void reset();
         void reset(IObject *);
-        UniquePointer &swap(UniquePointer &);
+        void swap(UniquePointer &);
 
         IObject &operator*();
         IObject *operator->();

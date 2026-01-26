@@ -32,13 +32,12 @@ void UniquePointer::reset(IObject *ptr)
     _ptr = ptr;
 }
 
-UniquePointer &UniquePointer::swap(UniquePointer &unique)
+void UniquePointer::swap(UniquePointer &unique)
 {
     if (_ptr) {
         delete _ptr;
-        _ptr = nullptr;
     }
-    return unique;
+    _ptr = unique._ptr;
 }
 
 IObject &UniquePointer::operator*()
