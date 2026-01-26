@@ -18,7 +18,7 @@ class SharedPointer {
         SharedPointer &operator=(IObject *);
         SharedPointer &operator=(const SharedPointer &);
 
-        const unsigned int &use_count() const;
+        unsigned int use_count() const;
 
     private:
         IObject *_ptr;

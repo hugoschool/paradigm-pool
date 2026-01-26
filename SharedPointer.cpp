@@ -1,3 +1,4 @@
+#include "IObject.hpp"
 #include "SharedPointer.hpp"
 #include <utility>
 
@@ -5,24 +6,36 @@ SharedPointer::SharedPointer() : _ptr(nullptr), _sharedAmount(new unsigned int(0
 {
 }
 
-SharedPointer::SharedPointer(IObject *ptr) : _ptr(ptr), _sharedAmount(new unsigned int(1))
+SharedPointer::SharedPointer(IObject *ptr) : _ptr(ptr)
 {
+    if (_ptr != nullptr) {
+        _sharedAmount = new unsigned int(1);
+    } else {
+        _sharedAmount = new unsigned int(0);
+    }
 }
 
-SharedPointer::SharedPointer(const SharedPointer &rhs) : _ptr(rhs._ptr), _sharedAmount(rhs._sharedAmount)
+SharedPointer::SharedPointer(const SharedPointer &rhs) : _ptr(rhs._ptr)
 {
-    if (_ptr != nullptr)
+    if (_ptr != nullptr) {
+        _sharedAmount = rhs._sharedAmount;
         (*_sharedAmount)++;
+    } else {
+        _sharedAmount = new unsigned int(0);
+    }
 }
 
 SharedPointer::~SharedPointer()
 {
-    if (*_sharedAmount <= 1) {
-        if (_ptr != nullptr)
+    if (*_sharedAmount >= 1) {
+        (*_sharedAmount)--;
+    }
+    if (*_sharedAmount == 0) {
+        if (_ptr)
             delete _ptr;
         delete _sharedAmount;
-    } else if (*_sharedAmount > 1) {
-        (*_sharedAmount)--;
+        _ptr = nullptr;
+        _sharedAmount = nullptr;
     }
 }
 
@@ -36,10 +49,43 @@ void SharedPointer::reset(IObject *ptr)
     SharedPointer(ptr).swap(*this);
 }
 
-void SharedPointer::swap(SharedPointer &unique)
+void SharedPointer::swap(SharedPointer &rhs)
 {
-    std::swap(_ptr, unique._ptr);
-    std::swap(_sharedAmount, unique._sharedAmount);
+    std::swap(_ptr, rhs._ptr);
+    std::swap(_sharedAmount, rhs._sharedAmount);
+}
+
+SharedPointer &SharedPointer::operator=(IObject *ptr)
+{
+    if (_ptr != nullptr)
+        delete _ptr;
+    _ptr = ptr;
+
+    if (_sharedAmount != nullptr)
+        delete _sharedAmount;
+
+    if (_ptr != nullptr)
+        _sharedAmount = new unsigned int (1);
+    else
+        _sharedAmount = new unsigned int (0);
+    return *this;
+}
+
+SharedPointer &SharedPointer::operator=(const SharedPointer &rhs)
+{
+    if (_ptr != nullptr)
+        delete _ptr;
+    _ptr = rhs._ptr;
+
+    if (_sharedAmount != nullptr)
+        delete _sharedAmount;
+    if (_ptr != nullptr) {
+        _sharedAmount = rhs._sharedAmount;
+        (*_sharedAmount)++;
+    } else {
+        _sharedAmount = new unsigned int(0);
+    }
+    return *this;
 }
 
 IObject &SharedPointer::operator*()
@@ -52,31 +98,7 @@ IObject *SharedPointer::operator->()
     return _ptr;
 }
 
-SharedPointer &SharedPointer::operator=(IObject *ptr)
-{
-    if (_ptr != nullptr) {
-        delete _ptr;
-    }
-    _ptr = ptr;
-    *_sharedAmount = 1;
-    return *this;
-}
-
-SharedPointer &SharedPointer::operator=(const SharedPointer &rhs)
-{
-    if (_ptr != nullptr) {
-        delete _ptr;
-    }
-    delete _sharedAmount;
-
-    _ptr = rhs._ptr;
-    _sharedAmount = rhs._sharedAmount;
-    if (_ptr != nullptr)
-        (*_sharedAmount)++;
-    return *this;
-}
-
-const unsigned int &SharedPointer::use_count() const
+unsigned int SharedPointer::use_count() const
 {
     return *_sharedAmount;
 }
