@@ -10,6 +10,12 @@ UniquePointer::UniquePointer(IObject *ptr) : _ptr(ptr)
 {
 }
 
+UniquePointer::UniquePointer(UniquePointer &&rhs)
+{
+    _ptr = rhs._ptr;
+    rhs._ptr = nullptr;
+}
+
 UniquePointer::~UniquePointer()
 {
     if (_ptr) {
@@ -53,5 +59,14 @@ UniquePointer &UniquePointer::operator=(IObject *ptr)
     if (_ptr)
         delete _ptr;
     _ptr = ptr;
+    return *this;
+}
+
+UniquePointer &UniquePointer::operator=(UniquePointer&& rhs) noexcept
+{
+    IObject *temp = rhs._ptr;
+
+    rhs._ptr = nullptr;
+    *this = temp;
     return *this;
 }

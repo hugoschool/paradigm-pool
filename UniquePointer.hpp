@@ -7,10 +7,11 @@ class UniquePointer {
         UniquePointer();
         UniquePointer(IObject *);
         UniquePointer(const UniquePointer &) = delete;
-        UniquePointer(UniquePointer &&) = delete;
+        UniquePointer(UniquePointer &&);
         ~UniquePointer();
 
         UniquePointer &operator=(const UniquePointer &) = delete;
+        UniquePointer &operator=(UniquePointer&& other) noexcept;
 
         void reset();
         void reset(IObject *);
