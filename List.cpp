@@ -118,14 +118,14 @@ std::size_t List::Iterator::get() const
 
 IObject* List::Iterator::operator*() const
 {
-    if (_index > _list.size())
+    if (_list.empty() || _index > _list.size())
         throw List::Iterator::OutOfRangeException();
     return _list._vector[_index];
 }
 
 List::Iterator& List::Iterator::operator++()
 {
-    if (_index + 1 > _list.size())
+    if (_list.empty() || _index + 1 > _list.size())
         throw List::Iterator::OutOfRangeException();
     _index++;
     return *this;
