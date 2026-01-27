@@ -176,7 +176,7 @@ List::Iterator List::insert(List::Iterator it, IObject* obj)
 
     if (it == end()) {
         _vector.push_back(obj);
-        return end();
+        return List::Iterator(*this, size() - 1);
     } else {
         _vector.insert(std::find(_vector.begin(), _vector.end(), *it), obj);
         return List::Iterator(*this,
