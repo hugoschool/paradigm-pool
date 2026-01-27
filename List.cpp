@@ -2,6 +2,7 @@
 #include "IObject.hpp"
 #include <algorithm>
 #include <cstddef>
+#include <iterator>
 
 List::List() : _vector()
 {
@@ -159,8 +160,12 @@ List::Iterator List::erase(List::Iterator it)
     if (std::find(_vector.begin(), _vector.end(), *it) != _vector.end()) {
         delete *std::find(_vector.begin(), _vector.end(), *it);
         _vector.erase(std::find(_vector.begin(), _vector.end(), *it));
+        return List::Iterator(*this,
+            std::distance(_vector.begin(), std::find(_vector.begin(), _vector.end(), *it)
+        ));
+    } else {
+        throw List::InvalidIteratorException();
     }
-    return it;
 }
 
 List::Iterator List::insert(List::Iterator it, IObject* obj)
@@ -171,8 +176,12 @@ List::Iterator List::insert(List::Iterator it, IObject* obj)
 
     if (it == end()) {
         _vector.push_back(obj);
+        return end();
     } else {
         _vector.insert(std::find(_vector.begin(), _vector.end(), *it), obj);
+        return List::Iterator(*this,
+            std::distance(_vector.begin(), std::find(_vector.begin(), _vector.end(), *it)
+        ));
     }
-    return it;
+    throw List::InvalidIteratorException();
 }
