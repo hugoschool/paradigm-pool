@@ -22,7 +22,7 @@ T min(T a, T b)
 template <typename T>
 T max(T a, T b)
 {
-    if (a > b)
+    if (b < a)
         return a;
     else
         return b;
@@ -33,7 +33,7 @@ T clamp(T value, T a, T b)
 {
     if (value < a)
         return a;
-    else if (value > b)
+    else if (b < value)
         return b;
     return value;
 }
