@@ -8,7 +8,11 @@
 template <typename T, std::size_t n>
 class Array {
     public:
-        Array<T, n>() {}
+        Array<T, n>() {
+            for (std::size_t i = 0; i < n; i++) {
+                _array[i] = 0;
+            }
+        }
         ~Array() {}
 
         class OutOfRange : public std::exception {
