@@ -57,12 +57,18 @@ void SharedPointer::swap(SharedPointer &rhs)
 
 SharedPointer &SharedPointer::operator=(IObject *ptr)
 {
-    if (_ptr != nullptr)
-        delete _ptr;
-    _ptr = ptr;
-
-    if (_sharedAmount != nullptr)
+    if (*_sharedAmount >= 1) {
+        (*_sharedAmount)--;
+    }
+    if (*_sharedAmount == 0) {
+        if (_ptr)
+            delete _ptr;
         delete _sharedAmount;
+        _ptr = nullptr;
+        _sharedAmount = nullptr;
+    }
+
+    _ptr = ptr;
 
     if (_ptr != nullptr)
         _sharedAmount = new unsigned int (1);
@@ -73,12 +79,19 @@ SharedPointer &SharedPointer::operator=(IObject *ptr)
 
 SharedPointer &SharedPointer::operator=(const SharedPointer &rhs)
 {
-    if (_ptr != nullptr)
-        delete _ptr;
+    if (*_sharedAmount >= 1) {
+        (*_sharedAmount)--;
+    }
+    if (*_sharedAmount == 0) {
+        if (_ptr)
+            delete _ptr;
+        delete _sharedAmount;
+        _ptr = nullptr;
+        _sharedAmount = nullptr;
+    }
+
     _ptr = rhs._ptr;
 
-    if (_sharedAmount != nullptr)
-        delete _sharedAmount;
     if (_ptr != nullptr) {
         _sharedAmount = rhs._sharedAmount;
         (*_sharedAmount)++;
