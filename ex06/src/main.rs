@@ -94,18 +94,22 @@ impl Materials {
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
 
+    if args.len() == 2 && (args[1] == "-h" || args[1] == "--help") {
+        println!("Usage: ./gravity_well <Start_Energy> <Start_Temp> <Elem1> <Weight1> <Elem2> <Weight2> ...");
+        return ExitCode::SUCCESS;
+    }
     if args.len() < 3 || args.len() % 2 != 1 {
         return ExitCode::from(84);
     }
 
     let energy = match args[1].parse::<i32>() {
         Ok(a) => a,
-        Err(_) => return ExitCode::FAILURE
+        Err(_) => return ExitCode::from(84)
     };
 
     let temperature = match args[2].parse::<i32>() {
         Ok(a) => a,
-        Err(_) => return ExitCode::FAILURE
+        Err(_) => return ExitCode::from(84)
     };
 
     let mut reactor: Reactor = Reactor {
