@@ -76,10 +76,11 @@ impl Materials {
             }
             Materials::Unknown => {
                 if reactor.temperature % 2 == 0 {
-                    reactor.temperature += 400;
+                    reactor.energy += 400;
                 } else {
-                    reactor.temperature -= 150;
+                    reactor.energy -= 150;
                 }
+                reactor.temperature += 20 * kg;
             }
             Materials::None => return false,
         };
