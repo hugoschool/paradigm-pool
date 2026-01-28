@@ -40,13 +40,15 @@ class Shell {
             std::size_t i = 0;
 
             while (i < _current_index) {
-                std::getline(ss, _token, ' ');
+                if (!std::getline(ss, _token, ' '))
+                    throw Shell::Warning("Invalid conversion");
                 i++;
             }
 
             _current_index++;
 
-            std::getline(ss, _token, ' ');
+            if (!std::getline(ss, _token, ' '))
+                throw Shell::Warning("Invalid conversion");
 
             std::stringstream convert_ss(_token);
 
