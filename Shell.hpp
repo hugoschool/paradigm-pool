@@ -61,4 +61,6 @@ class Shell {
         std::istream &_stream;
         std::string _line;
         std::size_t _current_index;
+
+        std::string sanitize(const std::string &);
 };

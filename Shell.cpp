@@ -9,6 +9,26 @@ Shell::~Shell()
 {
 }
 
+std::string Shell::sanitize(const std::string &str)
+{
+    std::string sane;
+
+    bool prevSpace = true;
+
+    for (std::size_t i = 0; i < str.size(); i++) {
+        if (prevSpace == true && str[i] == ' ') {
+            continue;
+        } else {
+            sane += str[i];
+            if (str[i] == ' ')
+                prevSpace = true;
+            else
+                prevSpace = false;
+        }
+    }
+    return sane;
+}
+
 void Shell::next()
 {
     _current_index = 0;
@@ -18,6 +38,7 @@ void Shell::next()
         if (_stream.fail())
             throw Shell::Error("Input failed");
     }
+    _line = sanitize(_line);
 }
 
 Shell::Error::Error(const std::string &str) : _str(str)
