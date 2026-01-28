@@ -27,6 +27,7 @@ impl Reactor {
     }
 }
 
+#[derive(PartialEq)]
 enum Materials {
     Uranium,
     Plutonium,
@@ -59,7 +60,9 @@ impl Materials {
     fn process(&self, reactor: &mut Reactor, kg: &u32) -> bool {
         let kg: i32 = *kg as i32;
 
-        println!("Processing: {} ({}kg)", self.to_string(), kg);
+        if *self != Materials::None {
+            println!("Processing: {} ({}kg)", self.to_string(), kg);
+        }
 
         match *self {
             Materials::Uranium => {
