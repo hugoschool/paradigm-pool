@@ -16,7 +16,7 @@ void Stack::push(double value)
 double Stack::pop()
 {
     if (_stack.empty())
-        throw Stack::Error::EmptyStack();
+        throw Stack::Error("Empty stack");
 
     double value = _stack.top();
     _stack.pop();
@@ -26,14 +26,14 @@ double Stack::pop()
 double Stack::top() const
 {
     if (_stack.empty())
-        throw Stack::Error::EmptyStack();
+        throw Stack::Error("Empty stack");
     return _stack.top();
 }
 
 void Stack::add()
 {
     if (_stack.size() <= 1)
-        throw Stack::Error::NotEnoughOperands();
+        throw Stack::Error("Not enough operands");
 
     double top = pop();
     double bottom = pop();
@@ -44,7 +44,7 @@ void Stack::add()
 void Stack::sub()
 {
     if (_stack.size() <= 1)
-        throw Stack::Error::NotEnoughOperands();
+        throw Stack::Error("Not enough operands");
 
     double top = pop();
     double bottom = pop();
@@ -55,7 +55,7 @@ void Stack::sub()
 void Stack::mul()
 {
     if (_stack.size() <= 1)
-        throw Stack::Error::NotEnoughOperands();
+        throw Stack::Error("Not enough operands");
 
     double top = pop();
     double bottom = pop();
@@ -66,7 +66,7 @@ void Stack::mul()
 void Stack::div()
 {
     if (_stack.size() <= 1)
-        throw Stack::Error::NotEnoughOperands();
+        throw Stack::Error("Not enough operands");
 
     double top = pop();
     double bottom = pop();
@@ -74,12 +74,15 @@ void Stack::div()
     push(top / bottom);
 }
 
-const char *Stack::Error::EmptyStack::what() const noexcept
+Stack::Error::Error(const std::string &str) : _str(str)
 {
-    return "Empty stack";
 }
 
-const char *Stack::Error::NotEnoughOperands::what() const noexcept
+Stack::Error::~Error()
 {
-    return "Not enough operands";
+}
+
+const char *Stack::Error::what() const noexcept
+{
+    return _str.c_str();
 }

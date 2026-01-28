@@ -2,23 +2,20 @@
 
 #include <exception>
 #include <stack>
+#include <string>
 
 class Stack {
     public:
         Stack();
         ~Stack();
 
-        class Error {
+        class Error : public std::exception {
             public:
-                class EmptyStack : public std::exception {
-                    public:
-                    const char *what() const noexcept override;
-                };
-
-                class NotEnoughOperands : public std::exception {
-                    public:
-                    const char *what() const noexcept override;
-                };
+                Error(const std::string &str);
+                ~Error();
+                const char *what() const noexcept override;
+            private:
+                const std::string _str;
         };
 
         void push(double value);
