@@ -94,9 +94,19 @@ fn main() -> ExitCode {
         return ExitCode::from(84);
     }
 
+    let energy = match args[1].parse::<i32>() {
+        Ok(a) => a,
+        Err(_) => return ExitCode::FAILURE
+    };
+
+    let temperature = match args[2].parse::<i32>() {
+        Ok(a) => a,
+        Err(_) => return ExitCode::FAILURE
+    };
+
     let mut reactor: Reactor = Reactor {
-        energy: args[1].parse::<u32>().unwrap() as i32,
-        temperature: args[2].parse::<u32>().unwrap() as i32,
+        energy: energy,
+        temperature: temperature,
     };
 
     let mut i = 3;
