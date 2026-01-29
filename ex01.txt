@@ -1,0 +1,7 @@
+--- Safe Analysis ---
+Earth: Teleporting to 0,0,0
+Void: No destination available
+
+--- Risky Teleport ---
+Mars: Teleporting to 15,22,110
+Now trying to teleport to the Void...
