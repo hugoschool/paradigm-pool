@@ -11,6 +11,9 @@ pub struct StudyResult {
 }
 
 pub fn compute_survivable_days(needs: &ShipAssessment, nb_crew: u32) -> u32 {
+    if nb_crew == 0 {
+        return 0;
+    }
     let food_days: u32 = ((needs.food_quantity * 1000.0) / (500.0 * nb_crew as f32)) as u32;
     let water_days = (needs.water_quantity as u32 * needs.water_cycles) / (3 * nb_crew);
 
