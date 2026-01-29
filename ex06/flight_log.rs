@@ -21,11 +21,11 @@ fn parse_status(string: &str) -> Result<FlightStatus, String> {
         &"DELAYED" => {
             let arg = match splits.get(1) {
                 Some(s) => s,
-                None => return Err("Bad time".to_owned()),
+                None => return Err("Bad delay".to_owned()),
             };
             let t = match arg.parse::<u32>() {
                 Ok(t) => t,
-                Err(_) => return Err("Bad time".to_owned()),
+                Err(_) => return Err("Bad delay".to_owned()),
             };
             Ok(FlightStatus::Delayed(t))
         }
@@ -57,7 +57,7 @@ pub fn parse_flight(line: &str) -> Result<Flight, String> {
         status: FlightStatus::OnTime,
     };
 
-    if splits.len() < 4 {
+    if splits.len() != 4 {
         return Err("Bad format".to_owned());
     }
 
