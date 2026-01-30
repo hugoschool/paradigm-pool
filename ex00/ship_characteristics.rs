@@ -200,8 +200,11 @@ impl SafetyCheck for CrewCabin {
 
 impl LoadContent for FuelTank {
     fn load(&mut self, to_load: f32) {
-        // TODO: don't overflow the max_quantity but i'm lazy
-        self.quantity += to_load;
+        if self.quantity + to_load >= self.max_quantity {
+            self.quantity = self.max_quantity;
+        } else {
+            self.quantity += to_load;
+        }
     }
 
     fn is_full(&self) -> bool {
@@ -211,8 +214,11 @@ impl LoadContent for FuelTank {
 
 impl LoadContent for SciencePayload {
     fn load(&mut self, to_load: f32) {
-        // TODO: don't overflow the max_quantity but i'm lazy
-        self.quantity += to_load;
+        if self.quantity + to_load >= self.max_quantity {
+            self.quantity = self.max_quantity;
+        } else {
+            self.quantity += to_load;
+        }
     }
 
     fn is_full(&self) -> bool {
