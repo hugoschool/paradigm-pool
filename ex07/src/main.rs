@@ -55,6 +55,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = env::args().collect();
 
     if args.len() != 4 {
+        eprintln!("The document is probably not arrived yet...");
         return ExitCode::from(84);
     }
 
