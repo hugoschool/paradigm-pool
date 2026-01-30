@@ -137,10 +137,13 @@ impl SafetyCheck for RocketBooster {
         if self.last_check_time == 0 {
             return false;
         }
-        if current_time <= self.last_check_time + 12 {
+        if self.last_check_time > current_time {
+            return false;
+        }
+        if current_time - self.last_check_time <= 12 {
             return true;
         } else {
-            return false;
+            false
         }
     }
 }
@@ -159,11 +162,13 @@ impl SafetyCheck for FuelTank {
         if self.last_check_time == 0 {
             return false;
         }
-        // TODO: fix this this is so annoying
-        if current_time <= self.last_check_time + 6 {
+        if self.last_check_time > current_time {
+            return false;
+        }
+        if current_time - self.last_check_time <= 6 {
             return true;
         } else {
-            return false;
+            false
         }
     }
 }
@@ -182,10 +187,13 @@ impl SafetyCheck for CrewCabin {
         if self.last_check_time == 0 {
             return false;
         }
-        if current_time <= self.last_check_time + 16 {
+        if self.last_check_time > current_time {
+            return false;
+        }
+        if current_time - self.last_check_time <= 16 {
             return true;
         } else {
-            return false;
+            false
         }
     }
 }
