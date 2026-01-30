@@ -1,5 +1,5 @@
 pub struct Storage<T> {
-    item: T,
+    pub item: T,
 }
 
 impl<T> Storage<T> {
