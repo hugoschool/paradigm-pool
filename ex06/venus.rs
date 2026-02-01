@@ -62,7 +62,7 @@ impl GameOfLife for Board {
     }
 
     fn add_life(&mut self, x: i64, y: i64) -> Result<(), String> {
-        if x >= self.size_x || y >= self.size_y {
+        if x < 0 || y < 0 || x >= self.size_x || y >= self.size_y {
             return Err("Wrong index".to_owned());
         }
         self.board[(x * self.size_x + y) as usize] = 'o';
