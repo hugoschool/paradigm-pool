@@ -1,0 +1,36 @@
+my_display
+my_push 42
+my_display
+  my_push 42.21
+my_display
+my_push   -21
+my_display
+my_push -21.21
+my_display
+  my_push   +84.42
+my_display
+my_push -84.42
+my_display
+my_test_int 0
+my_test_int 456
+my_test_int -456
+my_test_int
+my_test_int toto
+my_test_int 2147483648
+my_test_string toto
+my_test_string tata 42
+my_test_string tutu 21.1
+my_test_string
+my_add
+my_display
+my_sub
+my_display
+my_div
+my_display
+my_mul
+my_display
+my_pop
+my_display
+my_pop
+my_display
+my_pop

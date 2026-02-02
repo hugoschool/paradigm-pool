@@ -1,0 +1,8 @@
+Ok: AF123 to Paris at 1030 status OnTime
+Ok: BA456 to London at 1145 status Delayed(45)
+Ok: LH789 to Berlin at 915 status Cancelled("Weather")
+Err: UA001,New York,invalid,ONTIME -> Bad time
+Err: FR42,Dublin,2200,DELAYED abc -> Bad delay
+Err: NOT_ENOUGH_PARTS -> Bad format
+Err: TOO,MANY,PARTS,HERE,ONTIME -> Bad format
+Err: AA11,Dallas,1200,UNKNOWN -> Unknown status

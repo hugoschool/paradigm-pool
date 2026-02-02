@@ -1,0 +1,7 @@
+# Binaries
+pushswap_checker
+*.hi
+*.o
+
+# Other
+.vscode

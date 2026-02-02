@@ -1,0 +1,6 @@
+[submodule "rush4"]
+	path = rush4
+	url = git@github.com:hugoschool/MyGKrellm
+[submodule "rush3"]
+	path = rush3
+	url = git@github.com:hugoschool/BistroMatic

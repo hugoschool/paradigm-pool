@@ -1,0 +1,8 @@
+# Binaries
+*.a
+*.o
+*.out
+
+main.c
+
+.vscode
